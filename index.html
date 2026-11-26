@@ -1,0 +1,3227 @@
+﻿<!DOCTYPE html>
+<html lang="el" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2418" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CoachKing" />
+  <meta name="application-name" content="CoachKing" />
+  <meta name="description" content="CoachKing — Ολοκληρωμένη εφαρμογή διαχείρισης ποδοσφαιρικής ομάδας για προπονητές" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link id="apple-icon" rel="apple-touch-icon" href="" />
+  <link id="favicon-link" rel="icon" type="image/png" href="" />
+  <title>CoachKing</title>
+  <style>
+    :root {
+      /* Βραδινό Πράσινο του Γηπέδου & Χρυσό (Προεπιλογή) */
+      --bg-primary: #071710;
+      --bg-secondary: #0d2419;
+      --bg-card: #112d1f;
+      --bg-elevated: #173b29;
+      --bg-input: #091c13;
+      --border: #214e38;
+      --border-strong: #2d684b;
+      --text-primary: #f3faf6;
+      --text-secondary: #b7d4c4;
+      --text-muted: #7da690;
+      --gold: #f5c443;
+      --gold-dark: #c99418;
+      --gold-soft: rgba(245, 196, 67, 0.16);
+      --pitch: #1e9e5a;
+      --pitch-bright: #28c772;
+      --pitch-soft: rgba(40, 199, 114, 0.16);
+      --danger: #ef5350;
+      --danger-soft: rgba(239, 83, 80, 0.16);
+      --warning: #ffa726;
+      --warning-soft: rgba(255, 167, 38, 0.16);
+      --info: #42a5f5;
+      --info-soft: rgba(66, 165, 245, 0.16);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --nav-height: 64px;
+      --header-height: 60px;
+    }
+
+    [data-theme="light"] {
+      /* Φωτεινό & Ευανάγνωστο για Ήλιο / Ημέρα */
+      --bg-primary: #f2f7f4;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #e8f2ec;
+      --bg-input: #f6faf8;
+      --border: #cfe0d6;
+      --border-strong: #a7c7b5;
+      --text-primary: #0f261b;
+      --text-secondary: #355444;
+      --text-muted: #618070;
+      --gold: #c98a08;
+      --gold-dark: #9c6900;
+      --gold-soft: rgba(201, 138, 8, 0.13);
+      --pitch: #15803d;
+      --pitch-bright: #16a34a;
+      --pitch-soft: rgba(21, 128, 61, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.11);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --info: #2563eb;
+      --info-soft: rgba(37, 99, 235, 0.11);
+      --shadow: 0 4px 16px rgba(15, 38, 27, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-height);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+      background: linear-gradient(135deg, var(--gold), #ffe082);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    [data-theme="light"] .brand-title {
+      background: linear-gradient(135deg, #125c32, #b87b04);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s, border-color 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.gold {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* Context Bar (Season & Team Switcher) */
+    .context-bar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .context-select-wrap {
+      flex: 1;
+      min-width: 135px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .context-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .context-select {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Layout & Navigation */
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - var(--header-height));
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      padding: 12px 10px 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--pitch-soft);
+      border-color: var(--pitch);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--gold);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 14px 14px 100px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Bottom Mobile Nav */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      height: var(--nav-height);
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 4px 4px env(safe-area-inset-bottom);
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .bnav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    .bnav-btn.active {
+      color: var(--gold);
+    }
+
+    .bnav-btn span.ico {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: -270px;
+        bottom: 0;
+        z-index: 55;
+        width: 260px;
+        transition: left 0.25s ease;
+        overflow-y: auto;
+        padding-top: 16px;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .bottom-nav {
+        display: flex;
+      }
+      .desktop-only {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 861px) {
+      .mobile-only {
+        display: none !important;
+      }
+    }
+
+    /* Welcome Hero Card */
+    .welcome-hero {
+      background: linear-gradient(135deg, #133826 0%, #0b2217 65%, #1d3b18 100%);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .welcome-hero {
+      background: linear-gradient(135deg, #e7f6ed 0%, #f7fbf8 70%, #fef9e7 100%);
+      border-color: var(--gold);
+    }
+
+    .welcome-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .welcome-greeting {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--gold);
+    }
+
+    .welcome-quote {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.45;
+      font-style: italic;
+    }
+
+    .welcome-meta {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(245, 196, 67, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Cards, Grids & Typography */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-2.stack-mobile {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      background: var(--pitch);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #141105;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-fit { background: var(--pitch-soft); color: var(--pitch-bright); border: 1px solid var(--pitch); }
+    .badge-injured { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+    .badge-suspended { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning); }
+    .badge-doubtful { background: var(--info-soft); color: var(--info); border: 1px solid var(--info); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    input, select, textarea {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Lists & Items */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .player-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--pitch);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .staff-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Tactical Pitch */
+    .pitch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      background: repeating-linear-gradient(
+        0deg,
+        #197843 0%,
+        #197843 10%,
+        #1e874c 10%,
+        #1e874c 20%
+      );
+      border: 3px solid rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+
+    .pitch-svg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #tactical-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .pitch-tokens {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .token {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #0b2418;
+      border: 2.5px solid var(--gold);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      pointer-events: auto;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.55);
+    }
+
+    .token.opp {
+      background: #b91c1c;
+      border-color: #ffffff;
+    }
+
+    .token.ball {
+      width: 26px;
+      height: 26px;
+      background: #fff;
+      color: #111;
+      border: 2px solid #111;
+      font-size: 0.9rem;
+    }
+
+    .token-lbl {
+      position: absolute;
+      top: 39px;
+      background: rgba(7, 23, 16, 0.88);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.65rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Footer Dedication (ONLY at bottom) */
+    .app-footer {
+      text-align: center;
+      padding: 18px 12px 84px;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    @media (min-width: 861px) {
+      .app-footer {
+        padding-bottom: 24px;
+      }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--gold);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 80;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .topbar, .context-bar, .sidebar, .bottom-nav, .no-print {
+        display: none !important;
+      }
+      .main-content {
+        padding: 0;
+        max-width: 100%;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .card {
+        border: 1px solid #ccc;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="icon-btn mobile-only" id="menu-toggle" aria-label="Menu">☰</button>
+      <div class="brand-logo" id="header-emblem"></div>
+      <span class="brand-title">CoachKing</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="icon-btn gold" id="install-btn" title="Install App">📲 <span data-i18n="installShort">Εφαρμογή</span></button>
+      <button class="icon-btn" id="lang-btn">EN</button>
+      <button class="icon-btn" id="theme-btn" aria-label="Theme">☀️</button>
+    </div>
+  </header>
+
+  <!-- Active Season & Team Context Bar -->
+  <div class="context-bar">
+    <div class="context-select-wrap">
+      <span class="context-label" data-i18n="activeSeason">Ενεργή Σεζόν</span>
+      <select id="season-select" class="context-select"></select>
+    </div>
+    <div class="context-select-wrap">
+      <span class="context-label" data-i18n="activeTeam">Ενεργή Ομάδα</span>
+      <select id="team-select" class="context-select"></select>
+    </div>
+    <button class="btn btn-sm btn-secondary" id="quick-season-btn" data-i18n="manageSeasons">+ Σεζόν / Ομάδα</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">🏟️</span> <span data-i18n="navDashboard">Αρχική & Ετοιμότητα</span></button>
+      <button class="nav-item" data-view="squad"><span class="nav-icon">👕</span> <span data-i18n="navSquad">Ρόστερ & Επιτελείο</span></button>
+      <button class="nav-item" data-view="training"><span class="nav-icon">⏱️</span> <span data-i18n="navTraining">Προπονήσεις & Παρουσίες</span></button>
+      <button class="nav-item" data-view="matches"><span class="nav-icon">⚽</span> <span data-i18n="navMatches">Αγώνες & Αποστολή</span></button>
+      <button class="nav-item" data-view="tactics"><span class="nav-icon">📋</span> <span data-i18n="navTactics">Τακτικός Πίνακας</span></button>
+      <button class="nav-item" data-view="opponents"><span class="nav-icon">🔍</span> <span data-i18n="navOpponents">Ανάλυση Αντιπάλων</span></button>
+      <button class="nav-item" data-view="calendar"><span class="nav-icon">📅</span> <span data-i18n="navCalendar">Ημερολόγιο & Υπενθυμίσεις</span></button>
+      <button class="nav-item" data-view="medical"><span class="nav-icon">🩺</span> <span data-i18n="navMedical">Τραυματισμοί & Αξιολογήσεις</span></button>
+      <button class="nav-item" data-view="equipment"><span class="nav-icon">🎒</span> <span data-i18n="navEquipment">Εξοπλισμός & Αποθήκη</span></button>
+      <button class="nav-item" data-view="seasons"><span class="nav-icon">🏆</span> <span data-i18n="navSeasons">Σεζόν & Ιστορικό</span></button>
+      <button class="nav-item" data-view="reports"><span class="nav-icon">📊</span> <span data-i18n="navReports">Αναφορές & Backup</span></button>
+    </aside>
+
+    <!-- Main View Container -->
+    <main class="main-content">
+      <div id="view-container"></div>
+
+      <!-- Dedication ONLY at the bottom -->
+      <footer class="app-footer" id="footer-dedication">
+        Σχεδιάστηκε από τη Φανή για τον Γιώργο
+      </footer>
+    </main>
+  </div>
+
+  <!-- Bottom Mobile Navigation -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-view="dashboard"><span class="ico">🏟️</span><span data-i18n="bHome">Αρχική</span></button>
+    <button class="bnav-btn" data-view="squad"><span class="ico">👕</span><span data-i18n="bSquad">Ρόστερ</span></button>
+    <button class="bnav-btn" data-view="training"><span class="ico">⏱️</span><span data-i18n="bTrain">Προπόνηση</span></button>
+    <button class="bnav-btn" data-view="matches"><span class="ico">⚽</span><span data-i18n="bMatch">Αγώνες</span></button>
+    <button class="bnav-btn" data-view="tactics"><span class="ico">📋</span><span data-i18n="bTactics">Τακτική</span></button>
+  </nav>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-box" id="modal-content"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  /* ==================== CUSTOM EMBLEM SVG (SOCCER BALL + GOLDEN CROWN) ==================== */
+  const EMBLEM_SVG = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#14442b"/>
+          <stop offset="100%" stop-color="#071910"/>
+        </linearGradient>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffe57f"/>
+          <stop offset="50%" stop-color="#f5c443"/>
+          <stop offset="100%" stop-color="#b88108"/>
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="4"/>
+      <!-- Golden Crown -->
+      <path d="M33 38 L39 20 L51 30 L60 15 L69 30 L81 20 L87 38 Z" fill="url(#goldGrad)" stroke="#5c3e00" stroke-width="1.5" stroke-linejoin="round"/>
+      <rect x="33" y="40" width="54" height="5" rx="2.5" fill="url(#goldGrad)"/>
+      <circle cx="39" cy="18" r="2.5" fill="#fff3b0"/>
+      <circle cx="60" cy="13" r="3" fill="#fff3b0"/>
+      <circle cx="81" cy="18" r="2.5" fill="#fff3b0"/>
+      <!-- Soccer Ball -->
+      <circle cx="60" cy="77" r="28" fill="#ffffff" stroke="#102a1d" stroke-width="2.5"/>
+      <polygon points="60,64 71,72 67,85 53,85 49,72" fill="#102a1d"/>
+      <polygon points="60,49 68,54 64,61 56,61 52,54" fill="#102a1d"/>
+      <polygon points="84,67 86,77 78,81 73,73 77,65" fill="#102a1d"/>
+      <polygon points="36,67 43,65 47,73 42,81 34,77" fill="#102a1d"/>
+      <polygon points="73,99 64,102 61,93 68,88 76,92" fill="#102a1d"/>
+      <polygon points="47,99 44,92 52,88 59,93 56,102" fill="#102a1d"/>
+      <line x1="60" y1="64" x2="60" y2="61" stroke="#102a1d" stroke-width="2.2"/>
+      <line x1="71" y1="72" x2="73" y2="73" stroke="#102a1d" stroke-width="2.2"/>
+      <line x1="49" y1="72" x2="47" y2="73" stroke="#102a1d" stroke-width="2.2"/>
+      <line x1="67" y1="85" x2="68" y2="88" stroke="#102a1d" stroke-width="2.2"/>
+      <line x1="53" y1="85" x2="52" y2="88" stroke="#102a1d" stroke-width="2.2"/>
+    </svg>
+  `;
+
+  document.getElementById('header-emblem').innerHTML = EMBLEM_SVG;
+
+  /* ==================== PWA ICONS, MANIFEST & OFFLINE SERVICE WORKER ==================== */
+  function setupPWA() {
+    try {
+      const img = new Image();
+      const svgBlob = new Blob([EMBLEM_SVG], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      img.onload = function () {
+        const sizes = [192, 512];
+        const icons = [];
+        sizes.forEach(size => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          const pngUrl = canvas.toDataURL('image/png');
+          icons.push({ src: pngUrl, sizes: `${size}x${size}`, type: 'image/png', purpose: 'any maskable' });
+          if (size === 192) {
+            document.getElementById('apple-icon').href = pngUrl;
+            document.getElementById('favicon-link').href = pngUrl;
+          }
+        });
+        URL.revokeObjectURL(url);
+
+        const manifestObj = {
+          name: 'CoachKing',
+          short_name: 'CoachKing',
+          description: 'Εφαρμογή Προπονητή Ποδοσφαίρου - CoachKing',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#071710',
+          theme_color: '#0b2418',
+          icons: icons
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        document.getElementById('pwa-manifest').href = URL.createObjectURL(manifestBlob);
+      };
+      img.src = url;
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'coachking-v2';
+          self.addEventListener('install', e => {
+            self.skipWaiting();
+            e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])));
+          });
+          self.addEventListener('activate', e => {
+            e.waitUntil(clients.claim());
+          });
+          self.addEventListener('fetch', e => {
+            e.respondWith(
+              caches.match(e.request).then(res => res || fetch(e.request).then(netRes => {
+                const clone = netRes.clone();
+                caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
+                return netRes;
+              }).catch(() => caches.match('./')))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    } catch (e) {}
+  }
+  setupPWA();
+
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  /* ==================== ENCOURAGING QUOTES (FRESH EACH OPEN) ==================== */
+  const QUOTES = {
+    el: [
+      '«Κάθε μεγάλη ομάδα χτίζεται πρώτα στην προπόνηση και στην εμπιστοσύνη των αποδυτηρίων.»',
+      '«Η λεπτομέρεια στην προετοιμασία κάνει τη διαφορά στο 90ό λεπτό. Καλή δύναμη, κόουτς!»',
+      '«Δεν προπονείς απλώς παίκτες· εμπνέεις χαρακτήρες να πιστέψουν στις δυνατότητές τους.»',
+      '«Η ηρεμία στον πάγκο και το καθαρό πλάνο δίνουν αυτοπεποίθηση σε όλη την ομάδα.»',
+      '«Κάθε μέρα στο γήπεδο είναι μια ευκαιρία να γίνουμε 1% καλύτεροι από χθες.»',
+      '«Ο καλός προπονητής βλέπει αυτό που μπορεί να γίνει ο παίκτης, όχι μόνο αυτό που είναι σήμερα.»',
+      '«Πειθαρχία, πάθος και καθαρό μυαλό: τα κλειδιά σου για μια δυνατή μέρα στο γήπεδο!»'
+    ],
+    en: [
+      '“Every great team is built first on the training pitch and in dressing-room trust.”',
+      '“Attention to detail in preparation makes the difference in the 90th minute. Have a great session, Coach!”',
+      '“You don’t just coach players; you inspire people to believe in what they can achieve.”',
+      '“Calmness on the touchline and a clear plan give confidence to the entire squad.”',
+      '“Every day on the pitch is a chance to get 1% better than yesterday.”',
+      '“A great coach sees what a player can become, not just where they stand today.”',
+      '“Discipline, passion, and a clear mind: your keys to a strong day on the pitch!”'
+    ]
+  };
+
+  /* ==================== TRANSLATIONS ==================== */
+  const I18N = {
+    el: {
+      greeting: 'Γεια σου, Γιώργο! 👑',
+      dedication: 'Σχεδιάστηκε από τη Φανή για τον Γιώργο',
+      installShort: 'Εφαρμογή',
+      activeSeason: 'Ενεργή Σεζόν',
+      activeTeam: 'Ενεργή Ομάδα',
+      manageSeasons: '+ Σεζόν / Ομάδα',
+      navDashboard: 'Αρχική & Ετοιμότητα',
+      navSquad: 'Ρόστερ & Επιτελείο',
+      navTraining: 'Προπονήσεις & Παρουσίες',
+      navMatches: 'Αγώνες & Αποστολή',
+      navTactics: 'Τακτικός Πίνακας',
+      navOpponents: 'Ανάλυση Αντιπάλων',
+      navCalendar: 'Ημερολόγιο & Υπενθυμίσεις',
+      navMedical: 'Τραυματισμοί & Αξιολογήσεις',
+      navEquipment: 'Εξοπλισμός & Αποθήκη',
+      navSeasons: 'Σεζόν & Ιστορικό',
+      navReports: 'Αναφορές & Backup',
+      bHome: 'Αρχική',
+      bSquad: 'Ρόστερ',
+      bTrain: 'Προπόνηση',
+      bMatch: 'Αγώνες',
+      bTactics: 'Τακτική',
+      fitPlayers: 'Διαθέσιμοι',
+      unavailablePlayers: 'Μη Διαθέσιμοι',
+      trainingsCount: 'Προπονήσεις',
+      matchesCount: 'Αγώνες',
+      quickActions: 'Γρήγορες Κινήσεις Γηπέδου',
+      newTraining: '+ Προπόνηση',
+      newMatch: '+ Αγώνας',
+      newPlayer: '+ Παίκτης',
+      newStaffQuick: '+ Γυμναστής / Επιτελείο',
+      openTactics: 'Τακτικός Πίνακας',
+      readinessTitle: 'Ετοιμότητα & Διαθεσιμότητα Ρόστερ',
+      upcomingTitle: 'Επόμενα Ραντεβού & Υπενθυμίσεις',
+      statusFit: 'Διαθέσιμος',
+      statusInjured: 'Τραυματίας',
+      statusSuspended: 'Τιμωρημένος',
+      statusDoubtful: 'Αμφίβολος',
+      playersTab: 'Παίκτες',
+      staffTab: 'Επιτελείο & Γυμναστές',
+      addPlayer: '+ Προσθήκη Παίκτη',
+      addStaff: '+ Προσθήκη Γυμναστή / Μέλους',
+      number: 'Αρ.',
+      name: 'Ονοματεπώνυμο',
+      position: 'Θέση',
+      ageGroup: 'Ηλικία / Έτος',
+      status: 'Κατάσταση',
+      minutes: 'Λεπτά',
+      goals: 'Γκολ',
+      assists: 'Ασίστ',
+      attendancePct: 'Παρουσίες',
+      save: 'Αποθήκευση',
+      cancel: 'Ακύρωση',
+      delete: 'Διαγραφή',
+      edit: 'Επεξεργασία',
+      savedMsg: 'Αποθηκεύτηκε!',
+      sessionsTab: 'Πρόγραμμα Προπονήσεων',
+      drillsTab: 'Βιβλιοθήκη Ασκήσεων',
+      addSession: '+ Νέα Προπόνηση',
+      addDrill: '+ Νέα Άσκηση',
+      allPresent: '✅ Όλοι Παρόντες (1 κλικ)',
+      present: 'Παρών',
+      late: 'Καθυστέρηση',
+      absent: 'Απών',
+      reasonPlaceholder: 'Λόγος (π.χ. σχολείο, τραυματισμός)',
+      addMatch: '+ Νέος Αγώνας',
+      opponent: 'Αντίπαλος',
+      date: 'Ημερομηνία',
+      time: 'Ώρα',
+      venue: 'Έδρα',
+      home: 'Εντός',
+      away: 'Εκτός',
+      scoreFor: 'Γκολ Μας',
+      scoreAgainst: 'Γκολ Αντιπάλου',
+      matchSquad: 'Αποστολή Αγώνα',
+      starter: 'Βασικός',
+      sub: 'Πάγκος',
+      outSquad: 'Εκτός',
+      logEvent: '+ Συμβάν Αγώνα',
+      formation: 'Σχηματισμός',
+      showOpp: 'Αντίπαλοι',
+      clearLines: 'Καθαρισμός Γραμμών',
+      undoLine: 'Αναίρεση',
+      saveTactic: 'Αποθήκευση Τακτικής',
+      savedTactics: 'Αποθηκευμένες Τακτικές',
+      loadRosterTokens: 'Φόρτωση Παικτών Ρόστερ',
+      addOpponent: '+ Ανάλυση Αντιπάλου',
+      strengths: 'Δυνατά Σημεία',
+      weaknesses: 'Αδυναμίες & Πλάνο',
+      addEvent: '+ Νέα Υπενθύμιση',
+      addInjury: '+ Καταγραφή Τραυματισμού',
+      addEval: '+ Αξιολόγηση Παίκτη',
+      addEquip: '+ Είδος Αποθήκης',
+      newSeasonBtn: '+ Νέα Σεζόν',
+      newTeamBtn: '+ Νέα Ομάδα',
+      copyRosterBtn: 'Αντιγραφή Ρόστερ από Άλλη Ομάδα',
+      exportJson: 'Εξαγωγή Backup (JSON)',
+      importJson: 'Επαναφορά Backup (JSON)',
+      exportCsv: 'Εξαγωγή Ρόστερ (CSV)',
+      printReport: 'Εκτύπωση / PDF Αναφοράς',
+      levelAcademy: 'Ακαδημίες (U6-U12)',
+      levelYouth: 'Παιδικό / Εφηβικό (U13-U19)',
+      levelAmateur: 'Ερασιτεχνικό',
+      levelSemiPro: 'Ημιεπαγγελματικό',
+      levelPro: 'Επαγγελματικό'
+    },
+    en: {
+      greeting: 'Hello, George! 👑',
+      dedication: 'Designed with love by Fani, for George',
+      installShort: 'Install',
+      activeSeason: 'Active Season',
+      activeTeam: 'Active Team',
+      manageSeasons: '+ Season / Team',
+      navDashboard: 'Home & Readiness',
+      navSquad: 'Squad & Staff',
+      navTraining: 'Trainings & Attendance',
+      navMatches: 'Matches & Squad',
+      navTactics: 'Tactical Board',
+      navOpponents: 'Opponent Analysis',
+      navCalendar: 'Calendar & Reminders',
+      navMedical: 'Injuries & Evaluations',
+      navEquipment: 'Equipment & Inventory',
+      navSeasons: 'Seasons & History',
+      navReports: 'Reports & Backup',
+      bHome: 'Home',
+      bSquad: 'Squad',
+      bTrain: 'Training',
+      bMatch: 'Matches',
+      bTactics: 'Tactics',
+      fitPlayers: 'Available',
+      unavailablePlayers: 'Unavailable',
+      trainingsCount: 'Trainings',
+      matchesCount: 'Matches',
+      quickActions: 'Quick Pitch Actions',
+      newTraining: '+ Training',
+      newMatch: '+ Match',
+      newPlayer: '+ Player',
+      newStaffQuick: '+ Fitness / Staff',
+      openTactics: 'Tactical Board',
+      readinessTitle: 'Squad Readiness & Availability',
+      upcomingTitle: 'Upcoming Schedule & Reminders',
+      statusFit: 'Available',
+      statusInjured: 'Injured',
+      statusSuspended: 'Suspended',
+      statusDoubtful: 'Doubtful',
+      playersTab: 'Players',
+      staffTab: 'Coaching & Fitness Staff',
+      addPlayer: '+ Add Player',
+      addStaff: '+ Add Trainer / Staff',
+      number: 'No.',
+      name: 'Full Name',
+      position: 'Position',
+      ageGroup: 'Age / Birth Year',
+      status: 'Status',
+      minutes: 'Minutes',
+      goals: 'Goals',
+      assists: 'Assists',
+      attendancePct: 'Attendance',
+      save: 'Save',
+      cancel: 'Cancel',
+      delete: 'Delete',
+      edit: 'Edit',
+      savedMsg: 'Saved!',
+      sessionsTab: 'Training Schedule',
+      drillsTab: 'Drill Library',
+      addSession: '+ New Training',
+      addDrill: '+ New Drill',
+      allPresent: '✅ All Present (1-Tap)',
+      present: 'Present',
+      late: 'Late',
+      absent: 'Absent',
+      reasonPlaceholder: 'Reason (e.g. school, injury)',
+      addMatch: '+ New Match',
+      opponent: 'Opponent',
+      date: 'Date',
+      time: 'Time',
+      venue: 'Venue',
+      home: 'Home',
+      away: 'Away',
+      scoreFor: 'Goals For',
+      scoreAgainst: 'Goals Against',
+      matchSquad: 'Matchday Squad',
+      starter: 'Starter',
+      sub: 'Bench',
+      outSquad: 'Out',
+      logEvent: '+ Match Event',
+      formation: 'Formation',
+      showOpp: 'Opponents',
+      clearLines: 'Clear Drawings',
+      undoLine: 'Undo',
+      saveTactic: 'Save Tactic',
+      savedTactics: 'Saved Tactics',
+      loadRosterTokens: 'Load Squad Players',
+      addOpponent: '+ Opponent Report',
+      strengths: 'Strengths',
+      weaknesses: 'Weaknesses & Plan',
+      addEvent: '+ New Reminder',
+      addInjury: '+ Log Injury',
+      addEval: '+ Player Evaluation',
+      addEquip: '+ Inventory Item',
+      newSeasonBtn: '+ New Season',
+      newTeamBtn: '+ New Team',
+      copyRosterBtn: 'Copy Roster from Another Team',
+      exportJson: 'Export Backup (JSON)',
+      importJson: 'Restore Backup (JSON)',
+      exportCsv: 'Export Squad CSV',
+      printReport: 'Print / PDF Report',
+      levelAcademy: 'Academy (U6-U12)',
+      levelYouth: 'Youth (U13-U19)',
+      levelAmateur: 'Amateur',
+      levelSemiPro: 'Semi-Professional',
+      levelPro: 'Professional'
+    }
+  };
+
+  /* ==================== STATE & DEFAULT DATA ==================== */
+  const STORAGE_KEY = 'coachking_app_data_v3';
+
+  const defaultData = {
+    lang: 'el',
+    theme: 'dark',
+    activeSeasonId: 's_2026',
+    activeTeamId: 't_main',
+    seasons: [
+      { id: 's_2026', name: '2026 - 2027', notes: 'Τρέχουσα αγωνιστική περίοδος' },
+      { id: 's_2025', name: '2025 - 2026', notes: 'Αρχείο προηγούμενης σεζόν' }
+    ],
+    teams: [
+      { id: 't_main', seasonId: 's_2026', name: 'Α.Ο. Πρωταθλητές', level: 'amateur', category: 'Ανδρική Ομάδα' },
+      { id: 't_u15', seasonId: 's_2026', name: 'Ακαδημία Κ15', level: 'youth', category: 'Εφηβικό U15' },
+      { id: 't_old', seasonId: 's_2025', name: 'Α.Ο. Πρωταθλητές (25-26)', level: 'amateur', category: 'Ανδρική Ομάδα' }
+    ],
+    players: [
+      { id: 'p1', teamId: 't_main', number: 1, name: 'Νίκος Παπαδόπουλος', pos: 'GK', age: '1999', status: 'fit', minutes: 450, goals: 0, assists: 0, notes: 'Καλή έξοδος & παιχνίδι με τα πόδια' },
+      { id: 'p2', teamId: 't_main', number: 4, name: 'Δημήτρης Κωνσταντίνου', pos: 'CB', age: '1997', status: 'fit', minutes: 430, goals: 1, assists: 0, notes: 'Αρχηγός άμυνας' },
+      { id: 'p3', teamId: 't_main', number: 2, name: 'Αλέξης Γεωργίου', pos: 'RB', age: '2001', status: 'fit', minutes: 390, goals: 0, assists: 2, notes: 'Γρήγορα ανεβάσματα' },
+      { id: 'p4', teamId: 't_main', number: 3, name: 'Κώστας Οικονόμου', pos: 'LB', age: '2000', status: 'doubtful', minutes: 310, goals: 0, assists: 1, notes: 'Ενόχληση στον προσαγωγό' },
+      { id: 'p5', teamId: 't_main', number: 6, name: 'Γιάννης Αντωνίου', pos: 'CDM', age: '1998', status: 'fit', minutes: 440, goals: 1, assists: 3, notes: 'Κόφτης, σταθερός' },
+      { id: 'p6', teamId: 't_main', number: 8, name: 'Μάριος Νικολάου', pos: 'CM', age: '2002', status: 'fit', minutes: 400, goals: 2, assists: 4, notes: 'Εξαιρετική πάσα' },
+      { id: 'p7', teamId: 't_main', number: 10, name: 'Στέφανος Βασιλείου', pos: 'CAM', age: '1999', status: 'suspended', minutes: 360, goals: 4, assists: 3, notes: 'Κάρτες - εκτίει 1 αγωνιστική' },
+      { id: 'p8', teamId: 't_main', number: 7, name: 'Πέτρος Καραγιάννης', pos: 'RW', age: '2003', status: 'fit', minutes: 410, goals: 3, assists: 2, notes: '1v1 ταχύτητα' },
+      { id: 'p9', teamId: 't_main', number: 11, name: 'Θάνος Μακρής', pos: 'LW', age: '2001', status: 'injured', minutes: 180, goals: 1, assists: 1, notes: 'Διάστρεμμα ποδοκνημικής' },
+      { id: 'p10', teamId: 't_main', number: 9, name: 'Χρήστος Δεληγιάννης', pos: 'ST', age: '1998', status: 'fit', minutes: 445, goals: 6, assists: 1, notes: 'Κύριος εκτελεστής' },
+      { id: 'p11', teamId: 't_main', number: 5, name: 'Βασίλης Σταματίου', pos: 'CB', age: '2000', status: 'fit', minutes: 290, goals: 0, assists: 0, notes: 'Δυνατός στο ψηλό παιχνίδι' },
+      { id: 'p12', teamId: 't_u15', number: 10, name: 'Λεωνίδας Παππάς', pos: 'CAM', age: '2012', status: 'fit', minutes: 240, goals: 3, assists: 4, notes: 'Πολύ καλή τεχνική' }
+    ],
+    staff: [
+      { id: 'st1', teamId: 't_main', name: 'Γιώργος', role: 'Πρώτος Προπονητής', phone: '', notes: 'Υπεύθυνος σχεδιασμού & αγωνιστικού πλάνου' },
+      { id: 'st2', teamId: 't_main', name: 'Ανδρέας Σπύρου', role: 'Γυμναστής / Φυσική Κατάσταση', phone: '6900000001', notes: 'Προθέρμανση, αποκατάσταση & εργομετρικά' },
+      { id: 'st3', teamId: 't_main', name: 'Κώστας Βλάχος', role: 'Προπονητής Τερματοφυλάκων', phone: '6900000002', notes: 'Ειδική προπόνηση GK' }
+    ],
+    drills: [
+      { id: 'd1', teamId: 't_main', title: 'Rondo 5v2 & Άμεση Μετάβαση', category: 'Κατοχή / Πρέσινγκ', duration: 20, notes: '2 επαφές, γρήγορη αντίδραση μόλις χαθεί η μπάλα.' },
+      { id: 'd2', teamId: 't_main', title: 'Τελειώματα από Πλάγιες Σέντρες', category: 'Επίθεση', duration: 25, notes: 'Κίνηση πρώτου και δεύτερου δοκαριού.' }
+    ],
+    trainings: [
+      {
+        id: 'tr1',
+        teamId: 't_main',
+        date: '2026-11-26',
+        time: '18:30',
+        focus: 'Τακτική Πρέσινγκ & Στατικές Φάσεις',
+        drillIds: ['d1', 'd2'],
+        attendance: {
+          p1: { status: 'present', reason: '' },
+          p2: { status: 'present', reason: '' },
+          p3: { status: 'present', reason: '' },
+          p4: { status: 'late', reason: 'Εργασία' },
+          p5: { status: 'present', reason: '' },
+          p6: { status: 'present', reason: '' },
+          p7: { status: 'present', reason: '' },
+          p8: { status: 'present', reason: '' },
+          p9: { status: 'absent', reason: 'Τραυματισμός' },
+          p10: { status: 'present', reason: '' },
+          p11: { status: 'present', reason: '' }
+        }
+      }
+    ],
+    matches: [
+      {
+        id: 'm1',
+        teamId: 't_main',
+        opponent: 'Α.Σ. Αστέρας',
+        date: '2026-11-29',
+        time: '15:00',
+        venue: 'home',
+        status: 'upcoming',
+        scoreFor: 0,
+        scoreAgainst: 0,
+        squad: { p1: 'starter', p2: 'starter', p11: 'starter', p3: 'starter', p4: 'sub', p5: 'starter', p6: 'starter', p8: 'starter', p10: 'starter' },
+        events: []
+      },
+      {
+        id: 'm2',
+        teamId: 't_main',
+        opponent: 'Π.Α.Ο. Θύελλα',
+        date: '2026-11-22',
+        time: '15:00',
+        venue: 'away',
+        status: 'played',
+        scoreFor: 2,
+        scoreAgainst: 1,
+        squad: { p1: 'starter', p2: 'starter', p3: 'starter', p5: 'starter', p6: 'starter', p7: 'starter', p8: 'starter', p10: 'starter' },
+        events: [
+          { min: 24, type: 'goal', playerId: 'p10', note: 'Ασίστ Μάριος Νικολάου' },
+          { min: 68, type: 'goal', playerId: 'p7', note: 'Απευθείας φάουλ' },
+          { min: 81, type: 'yellow', playerId: 'p7', note: 'Συμπλήρωσε κάρτες' }
+        ]
+      }
+    ],
+    opponents: [
+      {
+        id: 'op1',
+        teamId: 't_main',
+        name: 'Α.Σ. Αστέρας',
+        formation: '4-2-3-1',
+        strengths: 'Πολύ γρήγορος δεξιός εξτρέμ (#7) και δυνατοί στα κόρνερ.',
+        weaknesses: 'Αργή επιστροφή των δύο κεντρικών αμυντικών όταν πιέζονται ψηλά.'
+      }
+    ],
+    calendar: [
+      { id: 'c1', teamId: 't_main', date: '2026-11-28', time: '19:00', title: 'Ανακοίνωση αποστολής & έλεγχος εξοπλισμού', reminder: true },
+      { id: 'c2', teamId: 't_main', date: '2026-11-29', time: '13:30', title: 'Συγκέντρωση ομάδας στο γήπεδο', reminder: true }
+    ],
+    injuries: [
+      { id: 'inj1', teamId: 't_main', playerId: 'p9', type: 'Διάστρεμμα ποδοκνημικής', date: '2026-11-18', returnDate: '2026-12-03', notes: 'Ατομικό τρέξιμο από Δευτέρα' }
+    ],
+    evaluations: [
+      { id: 'ev1', teamId: 't_main', playerId: 'p6', date: '2026-11-20', tech: 8, tact: 8, phys: 7, ment: 9, notes: 'Εξαιρετική νοοτροπία και πειθαρχία.' }
+    ],
+    equipment: [
+      { id: 'eq1', teamId: 't_main', name: 'Μπάλες Αγώνα Νο5', qty: 18, condition: 'Καλή', notes: '2 χρειάζονται φούσκωμα' },
+      { id: 'eq2', teamId: 't_main', name: 'Κώνοι & Πιατάκια', qty: 40, condition: 'Άριστη', notes: 'Σετ 2 χρωμάτων' },
+      { id: 'eq3', teamId: 't_main', name: 'Διακριτικά Γιλέκα', qty: 24, condition: 'Καλή', notes: '12 κίτρινα, 12 πορτοκαλί' }
+    ],
+    tactics: [
+      {
+        id: 'tac1',
+        teamId: 't_main',
+        name: 'Βασικό 4-3-3 Πρέσινγκ',
+        formation: '4-3-3',
+        notes: 'Ψηλή πίεση στα στόπερ, κλείσιμο στον άξονα.'
+      }
+    ]
+  };
+
+  let state = loadState();
+  let currentView = 'dashboard';
+  let subTab = { squad: 'players', training: 'sessions', medical: 'injuries' };
+  const sessionQuoteIndex = Math.floor(Math.random() * QUOTES.el.length);
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, defaultData, parsed);
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultData));
+  }
+
+  function saveState(silent) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!silent) showToast(t('savedMsg'));
+    } catch (e) {}
+  }
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.el[key] || key;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function uid(prefix) {
+    return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  }
+
+  /* ==================== THEME & LANGUAGE SYNC ==================== */
+  function applyThemeAndLang() {
+    document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+    document.documentElement.lang = state.lang;
+    document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    document.getElementById('lang-btn').textContent = state.lang === 'el' ? 'EN' : 'ΕΛ';
+    document.getElementById('footer-dedication').textContent = t('dedication');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      el.textContent = t(k);
+    });
+
+    populateContextSelectors();
+  }
+
+  function populateContextSelectors() {
+    const seasonSel = document.getElementById('season-select');
+    const teamSel = document.getElementById('team-select');
+
+    seasonSel.innerHTML = state.seasons.map(s =>
+      `<option value="${s.id}" ${s.id === state.activeSeasonId ? 'selected' : ''}>${esc(s.name)}</option>`
+    ).join('');
+
+    let seasonTeams = state.teams.filter(tm => tm.seasonId === state.activeSeasonId);
+    if (seasonTeams.length === 0 && state.teams.length > 0) {
+      state.activeTeamId = state.teams[0].id;
+      state.activeSeasonId = state.teams[0].seasonId;
+      seasonTeams = state.teams.filter(tm => tm.seasonId === state.activeSeasonId);
+    }
+
+    if (!seasonTeams.some(tm => tm.id === state.activeTeamId) && seasonTeams.length > 0) {
+      state.activeTeamId = seasonTeams[0].id;
+    }
+
+    teamSel.innerHTML = seasonTeams.map(tm =>
+      `<option value="${tm.id}" ${tm.id === state.activeTeamId ? 'selected' : ''}>${esc(tm.name)} (${esc(tm.category)})</option>`
+    ).join('');
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* ==================== HELPERS FOR ACTIVE TEAM ==================== */
+  function teamPlayers() {
+    return state.players.filter(p => p.teamId === state.activeTeamId).sort((a, b) => a.number - b.number);
+  }
+  function teamStaff() {
+    return state.staff.filter(s => s.teamId === state.activeTeamId);
+  }
+  function teamTrainings() {
+    return state.trainings.filter(tr => tr.teamId === state.activeTeamId).sort((a, b) => b.date.localeCompare(a.date));
+  }
+  function teamDrills() {
+    return state.drills.filter(d => d.teamId === state.activeTeamId);
+  }
+  function teamMatches() {
+    return state.matches.filter(m => m.teamId === state.activeTeamId).sort((a, b) => b.date.localeCompare(a.date));
+  }
+  function teamOpponents() {
+    return state.opponents.filter(o => o.teamId === state.activeTeamId);
+  }
+  function teamCalendar() {
+    return state.calendar.filter(c => c.teamId === state.activeTeamId).sort((a, b) => a.date.localeCompare(b.date));
+  }
+  function teamInjuries() {
+    return state.injuries.filter(i => i.teamId === state.activeTeamId);
+  }
+  function teamEvaluations() {
+    return state.evaluations.filter(e => e.teamId === state.activeTeamId);
+  }
+  function teamEquipment() {
+    return state.equipment.filter(eq => eq.teamId === state.activeTeamId);
+  }
+
+  function calcPlayerAttendance(playerId) {
+    const trs = teamTrainings();
+    if (!trs.length) return 100;
+    let total = 0, attended = 0;
+    trs.forEach(tr => {
+      if (tr.attendance && tr.attendance[playerId]) {
+        total++;
+        const st = tr.attendance[playerId].status;
+        if (st === 'present' || st === 'late') attended++;
+      }
+    });
+    return total ? Math.round((attended / total) * 100) : 100;
+  }
+
+  function statusBadge(st) {
+    if (st === 'injured') return `<span class="badge badge-injured">🩹 ${t('statusInjured')}</span>`;
+    if (st === 'suspended') return `<span class="badge badge-suspended">🟨 ${t('statusSuspended')}</span>`;
+    if (st === 'doubtful') return `<span class="badge badge-doubtful">⚠️ ${t('statusDoubtful')}</span>`;
+    return `<span class="badge badge-fit">✅ ${t('statusFit')}</span>`;
+  }
+
+  function levelLabel(lv) {
+    const map = {
+      academy: t('levelAcademy'),
+      youth: t('levelYouth'),
+      amateur: t('levelAmateur'),
+      semipro: t('levelSemiPro'),
+      pro: t('levelPro')
+    };
+    return map[lv] || lv;
+  }
+
+  /* ==================== MODAL SYSTEM ==================== */
+  function openModal(html) {
+    document.getElementById('modal-content').innerHTML = html;
+    document.getElementById('modal-backdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-backdrop').classList.remove('open');
+  }
+
+  document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+    if (e.target.id === 'modal-backdrop') closeModal();
+  });
+
+  /* ==================== NAVIGATION ==================== */
+  function navigate(view) {
+    currentView = view;
+    document.querySelectorAll('.nav-item, .bnav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === view);
+    });
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('drawer-backdrop').classList.remove('open');
+    renderView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-item, .bnav-btn').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.dataset.view));
+  });
+
+  document.getElementById('menu-toggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('drawer-backdrop').classList.toggle('open');
+  });
+
+  document.getElementById('drawer-backdrop').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('drawer-backdrop').classList.remove('open');
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState(true);
+    applyThemeAndLang();
+    renderView();
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    state.lang = state.lang === 'el' ? 'en' : 'el';
+    saveState(true);
+    applyThemeAndLang();
+    renderView();
+  });
+
+  document.getElementById('season-select').addEventListener('change', (e) => {
+    state.activeSeasonId = e.target.value;
+    const teamsInSeason = state.teams.filter(tm => tm.seasonId === state.activeSeasonId);
+    if (teamsInSeason.length) state.activeTeamId = teamsInSeason[0].id;
+    saveState(true);
+    populateContextSelectors();
+    renderView();
+  });
+
+  document.getElementById('team-select').addEventListener('change', (e) => {
+    state.activeTeamId = e.target.value;
+    saveState(true);
+    renderView();
+  });
+
+  document.getElementById('quick-season-btn').addEventListener('click', () => navigate('seasons'));
+
+  document.getElementById('install-btn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      return;
+    }
+    const isEl = state.lang === 'el';
+    openModal(`
+      <div class="card-title">
+        <span>📲 ${isEl ? 'Εγκατάσταση CoachKing στο Κινητό' : 'Install CoachKing on Mobile'}</span>
+        <button class="btn btn-sm btn-secondary" onclick="window._ckCloseModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem;line-height:1.5;color:var(--text-secondary)">
+        ${isEl
+          ? 'Η εφαρμογή λειτουργεί χωρίς σύνδεση (offline) και ανοίγει σε πλήρη οθόνη με εικονίδιο μπάλας & χρυσού στέμματος:'
+          : 'The app works offline and opens full-screen with the crowned soccer ball icon:'}
+      </p>
+      <div class="card" style="background:var(--bg-elevated)">
+        <strong>🤖 Android (Chrome):</strong>
+        <p style="margin:6px 0 0;font-size:0.84rem;color:var(--text-secondary)">
+          ${isEl ? 'Πάτησε το μενού (⋮) πάνω δεξιά και επίλεξε «Προσθήκη στην αρχική οθόνη» ή «Εγκατάσταση εφαρμογής».' : 'Tap the menu (⋮) top right and choose “Add to Home screen” or “Install app”.'}
+        </p>
+      </div>
+      <div class="card" style="background:var(--bg-elevated)">
+        <strong>🍎 iPhone / iPad (Safari):</strong>
+        <p style="margin:6px 0 0;font-size:0.84rem;color:var(--text-secondary)">
+          ${isEl ? 'Πάτησε το κουμπί Κοινής Χρήσης (⬆️) κάτω και επίλεξε «Προσθήκη στην οθόνη Αφετηρίας».' : 'Tap the Share button (⬆️) at the bottom and select “Add to Home Screen”.'}
+        </p>
+      </div>
+    `);
+  });
+
+  /* ==================== VIEW RENDERERS ==================== */
+  function renderView() {
+    const container = document.getElementById('view-container');
+    switch (currentView) {
+      case 'dashboard': renderDashboard(container); break;
+      case 'squad': renderSquad(container); break;
+      case 'training': renderTraining(container); break;
+      case 'matches': renderMatches(container); break;
+      case 'tactics': renderTactics(container); break;
+      case 'opponents': renderOpponents(container); break;
+      case 'calendar': renderCalendar(container); break;
+      case 'medical': renderMedical(container); break;
+      case 'equipment': renderEquipment(container); break;
+      case 'seasons': renderSeasons(container); break;
+      case 'reports': renderReports(container); break;
+    }
+  }
+
+  /* 1. DASHBOARD */
+  function renderDashboard(el) {
+    const players = teamPlayers();
+    const staff = teamStaff();
+    const fitCount = players.filter(p => p.status === 'fit').length;
+    const unavail = players.filter(p => p.status !== 'fit');
+    const trs = teamTrainings();
+    const mts = teamMatches();
+    const activeTeam = state.teams.find(tm => tm.id === state.activeTeamId);
+    const activeSeason = state.seasons.find(s => s.id === state.activeSeasonId);
+    const quote = QUOTES[state.lang][sessionQuoteIndex % QUOTES[state.lang].length];
+    const events = teamCalendar().slice(0, 4);
+
+    el.innerHTML = `
+      <div class="welcome-hero">
+        <div class="welcome-top">
+          <div style="width:48px;height:48px;flex-shrink:0">${EMBLEM_SVG}</div>
+          <div>
+            <h1 class="welcome-greeting">${t('greeting')}</h1>
+            <p class="welcome-quote">${quote}</p>
+          </div>
+        </div>
+        <div class="welcome-meta">
+          <span>🏆 <strong>${esc(activeTeam ? activeTeam.name : '')}</strong> (${esc(activeTeam ? levelLabel(activeTeam.level) : '')})</span>
+          <span>📅 ${esc(activeSeason ? activeSeason.name : '')}</span>
+          <span>✅ ${fitCount}/${players.length} ${t('fitPlayers')}</span>
+          <span>🧑‍🏫 ${staff.length} ${t('staffTab')}</span>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:12px">
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--pitch-bright)">${fitCount}</div>
+          <div class="stat-lbl">${t('fitPlayers')}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--danger)">${unavail.length}</div>
+          <div class="stat-lbl">${t('unavailablePlayers')}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${trs.length}</div>
+          <div class="stat-lbl">${t('trainingsCount')}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${mts.length}</div>
+          <div class="stat-lbl">${t('matchesCount')}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>⚡ ${t('quickActions')}</span></div>
+        <div class="grid-2">
+          <button class="btn" onclick="window._ckQuickAction('training')">${t('newTraining')}</button>
+          <button class="btn btn-gold" onclick="window._ckQuickAction('match')">${t('newMatch')}</button>
+          <button class="btn btn-secondary" onclick="window._ckQuickAction('player')">${t('newPlayer')}</button>
+          <button class="btn btn-secondary" onclick="window._ckQuickAction('staff')">${t('newStaffQuick')}</button>
+        </div>
+      </div>
+
+      <div class="grid-2 stack-mobile">
+        <div class="card">
+          <div class="card-title"><span>🩺 ${t('readinessTitle')}</span></div>
+          ${unavail.length === 0
+            ? `<p style="color:var(--pitch-bright);font-weight:700;margin:0">✅ ${state.lang === 'el' ? 'Όλοι οι παίκτες είναι διαθέσιμοι!' : 'All players are fit & available!'}</p>`
+            : `<div class="item-list">
+                ${unavail.map(p => `
+                  <div class="list-row">
+                    <div>
+                      <strong>#${p.number} ${esc(p.name)}</strong> <span style="color:var(--text-muted);font-size:0.8rem">(${esc(p.pos)})</span>
+                      <div style="font-size:0.78rem;color:var(--text-secondary)">${esc(p.notes)}</div>
+                    </div>
+                    ${statusBadge(p.status)}
+                  </div>
+                `).join('')}
+              </div>`
+          }
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📅 ${t('upcomingTitle')}</span>
+            <button class="btn btn-sm btn-secondary" onclick="window._ckNav('calendar')">+</button>
+          </div>
+          ${events.length === 0
+            ? `<p style="color:var(--text-muted);margin:0">—</p>`
+            : `<div class="item-list">
+                ${events.map(ev => `
+                  <div class="list-row">
+                    <div>
+                      <strong>${esc(ev.title)}</strong>
+                      <div style="font-size:0.78rem;color:var(--text-secondary)">📅 ${esc(ev.date)} • ⏰ ${esc(ev.time)}</div>
+                    </div>
+                    ${ev.reminder ? '<span class="badge badge-gold">🔔</span>' : ''}
+                  </div>
+                `).join('')}
+              </div>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  /* 2. SQUAD & STAFF */
+  function renderSquad(el) {
+    const players = teamPlayers();
+    const staff = teamStaff();
+
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">👕 ${t('navSquad')}</h2>
+        <button class="btn btn-gold" onclick="${subTab.squad === 'players' ? 'window._ckPlayerForm()' : 'window._ckStaffForm()'}">
+          ${subTab.squad === 'players' ? t('addPlayer') : t('addStaff')}
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn ${subTab.squad === 'players' ? 'active' : ''}" onclick="window._ckSubTab('squad','players')">${t('playersTab')} (${players.length})</button>
+        <button class="tab-btn ${subTab.squad === 'staff' ? 'active' : ''}" onclick="window._ckSubTab('squad','staff')">🧑‍🏫 ${t('staffTab')} (${staff.length})</button>
+      </div>
+
+      ${subTab.squad === 'players' ? `
+        <div class="item-list">
+          ${players.map(p => {
+            const att = calcPlayerAttendance(p.id);
+            return `
+              <div class="list-row">
+                <div style="display:flex;align-items:center;gap:10px;min-width:200px">
+                  <div class="player-num">${p.number}</div>
+                  <div>
+                    <strong>${esc(p.name)}</strong> <span class="badge badge-gold">${esc(p.pos)}</span>
+                    <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px">
+                      ${t('attendancePct')}: <strong>${att}%</strong> • ${t('minutes')}: <strong>${p.minutes || 0}'</strong> • ⚽ <strong>${p.goals || 0}</strong> • 🅰️ <strong>${p.assists || 0}</strong>
+                    </div>
+                    ${p.notes ? `<div style="font-size:0.75rem;color:var(--text-muted)">${esc(p.notes)}</div>` : ''}
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  ${statusBadge(p.status)}
+                  <button class="btn btn-sm btn-secondary" onclick="window._ckPlayerForm('${p.id}')">✏️</button>
+                  <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('players','${p.id}')">🗑️</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="item-list">
+          ${staff.map(s => `
+            <div class="list-row">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="staff-avatar">🧑‍🏫</div>
+                <div>
+                  <strong>${esc(s.name)}</strong> <span class="badge badge-gold">${esc(s.role)}</span>
+                  ${s.phone ? `<div style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px">📞 ${esc(s.phone)}</div>` : ''}
+                  ${s.notes ? `<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px">${esc(s.notes)}</div>` : ''}
+                </div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-secondary" onclick="window._ckStaffForm('${s.id}')">✏️</button>
+                <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('staff','${s.id}')">🗑️</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `}
+    `;
+  }
+
+  /* 3. TRAINING, DRILLS & 1-TAP ATTENDANCE */
+  function renderTraining(el) {
+    const trs = teamTrainings();
+    const drills = teamDrills();
+    const players = teamPlayers();
+
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">⏱️ ${t('navTraining')}</h2>
+        <button class="btn btn-gold" onclick="${subTab.training === 'sessions' ? 'window._ckTrainingForm()' : 'window._ckDrillForm()'}">
+          ${subTab.training === 'sessions' ? t('addSession') : t('addDrill')}
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn ${subTab.training === 'sessions' ? 'active' : ''}" onclick="window._ckSubTab('training','sessions')">${t('sessionsTab')} (${trs.length})</button>
+        <button class="tab-btn ${subTab.training === 'drills' ? 'active' : ''}" onclick="window._ckSubTab('training','drills')">${t('drillsTab')} (${drills.length})</button>
+      </div>
+
+      ${subTab.training === 'sessions' ? `
+        <div class="item-list">
+          ${trs.map(tr => {
+            const attMap = tr.attendance || {};
+            const presentCnt = Object.values(attMap).filter(a => a.status === 'present' || a.status === 'late').length;
+            return `
+              <div class="card">
+                <div class="card-title">
+                  <div>
+                    <span>📅 ${esc(tr.date)} • ⏰ ${esc(tr.time)}</span>
+                    <div style="font-size:0.85rem;color:var(--gold);margin-top:2px">${esc(tr.focus)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px">
+                    <button class="btn btn-sm" onclick="window._ckAllPresent('${tr.id}')">${t('allPresent')}</button>
+                    <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('trainings','${tr.id}')">🗑️</button>
+                  </div>
+                </div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:8px">
+                  ${t('present')}: <strong>${presentCnt}/${players.length}</strong>
+                </div>
+                <div class="item-list">
+                  ${players.map(p => {
+                    const rec = attMap[p.id] || { status: 'present', reason: '' };
+                    return `
+                      <div class="list-row" style="padding:7px 10px">
+                        <div style="display:flex;align-items:center;gap:8px">
+                          <strong>#${p.number} ${esc(p.name)}</strong>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                          <select style="width:auto;padding:5px 8px;font-size:0.8rem" onchange="window._ckSetAtt('${tr.id}','${p.id}',this.value)">
+                            <option value="present" ${rec.status === 'present' ? 'selected' : ''}>✅ ${t('present')}</option>
+                            <option value="late" ${rec.status === 'late' ? 'selected' : ''}>⏰ ${t('late')}</option>
+                            <option value="absent" ${rec.status === 'absent' ? 'selected' : ''}>❌ ${t('absent')}</option>
+                          </select>
+                          <input type="text" style="width:150px;padding:5px 8px;font-size:0.78rem" placeholder="${t('reasonPlaceholder')}" value="${esc(rec.reason)}" onchange="window._ckSetAttReason('${tr.id}','${p.id}',this.value)"/>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="item-list">
+          ${drills.map(d => `
+            <div class="list-row">
+              <div>
+                <strong>${esc(d.title)}</strong> <span class="badge badge-gold">${esc(d.category)} • ${d.duration}'</span>
+                <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px">${esc(d.notes)}</div>
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('drills','${d.id}')">🗑️</button>
+            </div>
+          `).join('')}
+        </div>
+      `}
+    `;
+  }
+
+  /* 4. MATCHES, MATCHDAY SQUAD & LIVE EVENTS */
+  function renderMatches(el) {
+    const mts = teamMatches();
+    const players = teamPlayers();
+
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">⚽ ${t('navMatches')}</h2>
+        <button class="btn btn-gold" onclick="window._ckMatchForm()">${t('addMatch')}</button>
+      </div>
+
+      <div class="item-list">
+        ${mts.map(m => {
+          const sq = m.squad || {};
+          const starters = Object.values(sq).filter(v => v === 'starter').length;
+          const subs = Object.values(sq).filter(v => v === 'sub').length;
+          return `
+            <div class="card">
+              <div class="card-title">
+                <div>
+                  <span class="badge ${m.venue === 'home' ? 'badge-fit' : 'badge-gold'}">${m.venue === 'home' ? t('home') : t('away')}</span>
+                  <strong style="font-size:1.05rem;margin-left:6px">vs ${esc(m.opponent)}</strong>
+                  <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:3px">📅 ${esc(m.date)} • ⏰ ${esc(m.time)}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="font-size:1.35rem;font-weight:900;color:var(--gold)">${m.scoreFor} - ${m.scoreAgainst}</div>
+                  <button class="btn btn-sm btn-secondary" onclick="window._ckMatchScoreForm('${m.id}')">✏️</button>
+                  <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('matches','${m.id}')">🗑️</button>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                <button class="btn btn-sm btn-secondary" onclick="window._ckMatchSquadModal('${m.id}')">
+                  📋 ${t('matchSquad')} (${starters} / ${subs})
+                </button>
+                <button class="btn btn-sm" onclick="window._ckMatchEventModal('${m.id}')">
+                  ${t('logEvent')}
+                </button>
+              </div>
+
+              ${(m.events && m.events.length) ? `
+                <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:4px">
+                  ${m.events.map(ev => {
+                    const pl = players.find(x => x.id === ev.playerId);
+                    const icon = ev.type === 'goal' ? '⚽' : ev.type === 'assist' ? '🅰️' : ev.type === 'yellow' ? '🟨' : ev.type === 'red' ? '🟥' : '🔄';
+                    return `<div style="font-size:0.82rem">${icon} <strong>${ev.min}'</strong> ${pl ? esc(pl.name) : ''} <span style="color:var(--text-muted)">${esc(ev.note || '')}</span></div>`;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  /* 5. INTERACTIVE TACTICAL BOARD */
+  const FORMATIONS = {
+    '4-3-3': [[50,90],[18,72],[38,76],[62,76],[82,72],[50,56],[30,48],[70,48],[18,26],[50,20],[82,26]],
+    '4-4-2': [[50,90],[18,72],[38,76],[62,76],[82,72],[18,48],[40,52],[60,52],[82,48],[38,22],[62,22]],
+    '4-2-3-1': [[50,90],[18,72],[38,76],[62,76],[82,72],[38,58],[62,58],[20,38],[50,36],[80,38],[50,18]],
+    '3-5-2': [[50,90],[28,76],[50,78],[72,76],[14,50],[34,54],[50,46],[66,54],[86,50],[38,22],[62,22]]
+  };
+
+  let tacticState = {
+    formation: '4-3-3',
+    showOpp: false,
+    drawColor: '#f5c443',
+    paths: [],
+    homeTokens: [],
+    oppTokens: [
+      { id: 'o1', num: 1, x: 50, y: 8 }, { id: 'o2', num: 4, x: 35, y: 22 }, { id: 'o3', num: 5, x: 65, y: 22 },
+      { id: 'o4', num: 6, x: 50, y: 36 }, { id: 'o5', num: 9, x: 50, y: 52 }
+    ],
+    ball: { x: 50, y: 50 }
+  };
+
+  function initHomeTokens(useRoster) {
+    const coords = FORMATIONS[tacticState.formation] || FORMATIONS['4-3-3'];
+    const fitPlayers = teamPlayers().filter(p => p.status === 'fit');
+    tacticState.homeTokens = coords.map((pt, i) => {
+      const pl = useRoster && fitPlayers[i] ? fitPlayers[i] : null;
+      return {
+        id: 'ht' + i,
+        num: pl ? pl.number : (i + 1),
+        name: pl ? pl.name.split(' ')[0] : '',
+        x: pt[0],
+        y: pt[1]
+      };
+    });
+  }
+  initHomeTokens(true);
+
+  function renderTactics(el) {
+    const saved = state.tactics.filter(tc => tc.teamId === state.activeTeamId);
+
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">📋 ${t('navTactics')}</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <select id="tac-formation" style="width:auto;padding:7px 10px">
+            ${Object.keys(FORMATIONS).map(f => `<option value="${f}" ${tacticState.formation === f ? 'selected' : ''}>${f}</option>`).join('')}
+          </select>
+          <button class="btn btn-sm btn-secondary" id="tac-load-roster">${t('loadRosterTokens')}</button>
+          <button class="btn btn-sm btn-secondary" id="tac-toggle-opp">${t('showOpp')}: ${tacticState.showOpp ? 'ON' : 'OFF'}</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:10px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">
+          <button class="btn btn-sm btn-secondary" onclick="window._ckTacColor('#f5c443')" style="border:2px solid #f5c443">🟡</button>
+          <button class="btn btn-sm btn-secondary" onclick="window._ckTacColor('#ffffff')" style="border:2px solid #ffffff">⚪</button>
+          <button class="btn btn-sm btn-secondary" onclick="window._ckTacColor('#ef5350')" style="border:2px solid #ef5350">🔴</button>
+          <button class="btn btn-sm btn-secondary" id="tac-undo">↩️ ${t('undoLine')}</button>
+          <button class="btn btn-sm btn-danger" id="tac-clear">🧹 ${t('clearLines')}</button>
+          <button class="btn btn-sm btn-gold" id="tac-save">💾 ${t('saveTactic')}</button>
+        </div>
+
+        <div class="pitch-wrap" id="pitch-wrap">
+          <svg class="pitch-svg-lines" viewBox="0 0 300 400" preserveAspectRatio="none">
+            <rect x="8" y="8" width="284" height="384" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+            <line x1="8" y1="200" x2="292" y2="200" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+            <circle cx="150" cy="200" r="36" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+            <circle cx="150" cy="200" r="3" fill="#fff"/>
+            <rect x="75" y="8" width="150" height="58" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+            <rect x="112" y="8" width="76" height="22" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+            <rect x="75" y="334" width="150" height="58" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+            <rect x="112" y="370" width="76" height="22" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+          </svg>
+          <canvas id="tactical-canvas"></canvas>
+          <div class="pitch-tokens" id="pitch-tokens"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>💾 ${t('savedTactics')} (${saved.length})</span></div>
+        <div class="item-list">
+          ${saved.map(tc => `
+            <div class="list-row">
+              <div>
+                <strong>${esc(tc.name)}</strong> <span class="badge badge-gold">${esc(tc.formation)}</span>
+                <div style="font-size:0.8rem;color:var(--text-secondary)">${esc(tc.notes || '')}</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-secondary" onclick="window._ckLoadTactic('${tc.id}')">▶️</button>
+                <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('tactics','${tc.id}')">🗑️</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    setupTacticalCanvasAndTokens();
+  }
+
+  function setupTacticalCanvasAndTokens() {
+    const wrap = document.getElementById('pitch-wrap');
+    const canvas = document.getElementById('tactical-canvas');
+    const tokensLayer = document.getElementById('pitch-tokens');
+    if (!wrap || !canvas) return;
+
+    function resizeCanvas() {
+      const rect = wrap.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      redrawPaths();
+    }
+
+    function redrawPaths() {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      tacticState.paths.forEach(p => {
+        if (p.points.length < 2) return;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        p.points.forEach((pt, idx) => {
+          const px = (pt.x / 100) * canvas.width;
+          const py = (pt.y / 100) * canvas.height;
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      });
+    }
+
+    function renderTokens() {
+      let html = tacticState.homeTokens.map(tk => `
+        <div class="token" data-group="home" data-id="${tk.id}" style="left:${tk.x}%;top:${tk.y}%">
+          ${tk.num}
+          ${tk.name ? `<span class="token-lbl">${esc(tk.name)}</span>` : ''}
+        </div>
+      `).join('');
+
+      if (tacticState.showOpp) {
+        html += tacticState.oppTokens.map(tk => `
+          <div class="token opp" data-group="opp" data-id="${tk.id}" style="left:${tk.x}%;top:${tk.y}%">
+            ${tk.num}
+          </div>
+        `).join('');
+      }
+
+      html += `<div class="token ball" data-group="ball" data-id="ball" style="left:${tacticState.ball.x}%;top:${tacticState.ball.y}%">⚽</div>`;
+      tokensLayer.innerHTML = html;
+
+      tokensLayer.querySelectorAll('.token').forEach(el => {
+        el.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          const group = el.dataset.group;
+          const id = el.dataset.id;
+          el.setPointerCapture(e.pointerId);
+
+          const onMove = (mv) => {
+            const rect = wrap.getBoundingClientRect();
+            const nx = Math.max(4, Math.min(96, ((mv.clientX - rect.left) / rect.width) * 100));
+            const ny = Math.max(4, Math.min(96, ((mv.clientY - rect.top) / rect.height) * 100));
+            el.style.left = nx + '%';
+            el.style.top = ny + '%';
+            if (group === 'ball') {
+              tacticState.ball = { x: nx, y: ny };
+            } else {
+              const arr = group === 'home' ? tacticState.homeTokens : tacticState.oppTokens;
+              const obj = arr.find(x => x.id === id);
+              if (obj) { obj.x = nx; obj.y = ny; }
+            }
+          };
+
+          const onUp = () => {
+            el.removeEventListener('pointermove', onMove);
+            el.removeEventListener('pointerup', onUp);
+          };
+
+          el.addEventListener('pointermove', onMove);
+          el.addEventListener('pointerup', onUp);
+        });
+      });
+    }
+
+    let drawing = false;
+    canvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const rect = wrap.getBoundingClientRect();
+      tacticState.paths.push({
+        color: tacticState.drawColor,
+        points: [{ x: ((e.clientX - rect.left) / rect.width) * 100, y: ((e.clientY - rect.top) / rect.height) * 100 }]
+      });
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const rect = wrap.getBoundingClientRect();
+      const cur = tacticState.paths[tacticState.paths.length - 1];
+      cur.points.push({ x: ((e.clientX - rect.left) / rect.width) * 100, y: ((e.clientY - rect.top) / rect.height) * 100 });
+      redrawPaths();
+    });
+
+    canvas.addEventListener('pointerup', () => { drawing = false; });
+
+    document.getElementById('tac-formation').addEventListener('change', (e) => {
+      tacticState.formation = e.target.value;
+      initHomeTokens(true);
+      renderTokens();
+    });
+
+    document.getElementById('tac-load-roster').addEventListener('click', () => {
+      initHomeTokens(true);
+      renderTokens();
+      showToast(t('savedMsg'));
+    });
+
+    document.getElementById('tac-toggle-opp').addEventListener('click', () => {
+      tacticState.showOpp = !tacticState.showOpp;
+      renderTactics(document.getElementById('view-container'));
+    });
+
+    document.getElementById('tac-undo').addEventListener('click', () => {
+      tacticState.paths.pop();
+      redrawPaths();
+    });
+
+    document.getElementById('tac-clear').addEventListener('click', () => {
+      tacticState.paths = [];
+      redrawPaths();
+    });
+
+    document.getElementById('tac-save').addEventListener('click', () => {
+      openModal(`
+        <div class="card-title"><span>💾 ${t('saveTactic')}</span></div>
+        <div class="form-grid">
+          <div class="form-group full"><label>${t('name')}</label><input id="f-tac-name" placeholder="π.χ. Πρέσινγκ 4-3-3"/></div>
+          <div class="form-group full"><label>Σημειώσεις</label><textarea id="f-tac-notes" rows="3"></textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+          <button class="btn btn-gold" onclick="window._ckConfirmSaveTactic()">${t('save')}</button>
+        </div>
+      `);
+    });
+
+    resizeCanvas();
+    renderTokens();
+  }
+
+  /* 6. OPPONENT ANALYSIS */
+  function renderOpponents(el) {
+    const ops = teamOpponents();
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">🔍 ${t('navOpponents')}</h2>
+        <button class="btn btn-gold" onclick="window._ckOpponentForm()">${t('addOpponent')}</button>
+      </div>
+      <div class="item-list">
+        ${ops.map(o => `
+          <div class="card">
+            <div class="card-title">
+              <div><strong>${esc(o.name)}</strong> <span class="badge badge-gold">${esc(o.formation)}</span></div>
+              <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('opponents','${o.id}')">🗑️</button>
+            </div>
+            <p style="margin:6px 0;font-size:0.86rem"><strong>💪 ${t('strengths')}:</strong> ${esc(o.strengths)}</p>
+            <p style="margin:6px 0 0;font-size:0.86rem"><strong>🎯 ${t('weaknesses')}:</strong> ${esc(o.weaknesses)}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* 7. CALENDAR & REMINDERS */
+  function renderCalendar(el) {
+    const items = teamCalendar();
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">📅 ${t('navCalendar')}</h2>
+        <button class="btn btn-gold" onclick="window._ckCalForm()">${t('addEvent')}</button>
+      </div>
+      <div class="item-list">
+        ${items.map(ev => `
+          <div class="list-row">
+            <div>
+              <strong>${esc(ev.title)}</strong>
+              <div style="font-size:0.8rem;color:var(--text-secondary)">📅 ${esc(ev.date)} • ⏰ ${esc(ev.time)}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              ${ev.reminder ? '<span class="badge badge-gold">🔔 Reminder</span>' : ''}
+              <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('calendar','${ev.id}')">🗑️</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* 8. MEDICAL & PLAYER EVALUATIONS */
+  function renderMedical(el) {
+    const injs = teamInjuries();
+    const evals = teamEvaluations();
+    const players = teamPlayers();
+
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">🩺 ${t('navMedical')}</h2>
+        <button class="btn btn-gold" onclick="${subTab.medical === 'injuries' ? 'window._ckInjuryForm()' : 'window._ckEvalForm()'}">
+          ${subTab.medical === 'injuries' ? t('addInjury') : t('addEval')}
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn ${subTab.medical === 'injuries' ? 'active' : ''}" onclick="window._ckSubTab('medical','injuries')">🩹 Τραυματισμοί (${injs.length})</button>
+        <button class="tab-btn ${subTab.medical === 'evals' ? 'active' : ''}" onclick="window._ckSubTab('medical','evals')">⭐ Αξιολογήσεις (${evals.length})</button>
+      </div>
+
+      ${subTab.medical === 'injuries' ? `
+        <div class="item-list">
+          ${injs.map(ij => {
+            const pl = players.find(x => x.id === ij.playerId);
+            return `
+              <div class="list-row">
+                <div>
+                  <strong>${pl ? esc(pl.name) : '—'}</strong> — <span style="color:var(--danger);font-weight:700">${esc(ij.type)}</span>
+                  <div style="font-size:0.8rem;color:var(--text-secondary)">Από: ${esc(ij.date)} • Επιστροφή: <strong>${esc(ij.returnDate || '—')}</strong></div>
+                  <div style="font-size:0.78rem;color:var(--text-muted)">${esc(ij.notes)}</div>
+                </div>
+                <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('injuries','${ij.id}')">🗑️</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="item-list">
+          ${evals.map(ev => {
+            const pl = players.find(x => x.id === ev.playerId);
+            const avg = ((Number(ev.tech) + Number(ev.tact) + Number(ev.phys) + Number(ev.ment)) / 4).toFixed(1);
+            return `
+              <div class="card">
+                <div class="card-title">
+                  <div><strong>${pl ? esc(pl.name) : '—'}</strong> <span class="badge badge-gold">Μ.Ο. ${avg}/10</span></div>
+                  <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('evaluations','${ev.id}')">🗑️</button>
+                </div>
+                <div style="font-size:0.8rem;color:var(--text-secondary)">
+                  Τεχνική: <strong>${ev.tech}</strong> • Τακτική: <strong>${ev.tact}</strong> • Φυσ. Κατάσταση: <strong>${ev.phys}</strong> • Νοοτροπία: <strong>${ev.ment}</strong>
+                </div>
+                <div style="font-size:0.82rem;margin-top:6px">${esc(ev.notes)}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `}
+    `;
+  }
+
+  /* 9. EQUIPMENT & INVENTORY */
+  function renderEquipment(el) {
+    const items = teamEquipment();
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">🎒 ${t('navEquipment')}</h2>
+        <button class="btn btn-gold" onclick="window._ckEquipForm()">${t('addEquip')}</button>
+      </div>
+      <div class="item-list">
+        ${items.map(eq => `
+          <div class="list-row">
+            <div>
+              <strong>${esc(eq.name)}</strong> <span class="badge badge-gold">x${eq.qty}</span>
+              <div style="font-size:0.8rem;color:var(--text-secondary)">Κατάσταση: <strong>${esc(eq.condition)}</strong> ${eq.notes ? '• ' + esc(eq.notes) : ''}</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-sm btn-secondary" onclick="window._ckEquipQty('${eq.id}',1)">+1</button>
+              <button class="btn btn-sm btn-secondary" onclick="window._ckEquipQty('${eq.id}',-1)">-1</button>
+              <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('equipment','${eq.id}')">🗑️</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* 10. SEASONS & HISTORY (ALL LEVELS) */
+  function renderSeasons(el) {
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">🏆 ${t('navSeasons')}</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="window._ckSeasonForm()">${t('newSeasonBtn')}</button>
+          <button class="btn" onclick="window._ckTeamForm()">${t('newTeamBtn')}</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📋 ${t('copyRosterBtn')}</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="copy-source-team" style="flex:1;min-width:180px">
+            ${state.teams.filter(tm => tm.id !== state.activeTeamId).map(tm => {
+              const s = state.seasons.find(x => x.id === tm.seasonId);
+              return `<option value="${tm.id}">${esc(tm.name)} (${esc(s ? s.name : '')})</option>`;
+            }).join('')}
+          </select>
+          <button class="btn btn-secondary" onclick="window._ckCopyRoster()">📥 Μεταφορά Παικτών</button>
+        </div>
+      </div>
+
+      ${state.seasons.map(s => {
+        const sTeams = state.teams.filter(tm => tm.seasonId === s.id);
+        return `
+          <div class="card">
+            <div class="card-title">
+              <span>📅 Σεζόν: <strong>${esc(s.name)}</strong></span>
+              <span class="badge badge-gold">${sTeams.length} Ομάδες</span>
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-secondary);margin:0 0 10px">${esc(s.notes || '')}</p>
+            <div class="item-list">
+              ${sTeams.map(tm => {
+                const pCnt = state.players.filter(p => p.teamId === tm.id).length;
+                const mCnt = state.matches.filter(m => m.teamId === tm.id).length;
+                const isActive = tm.id === state.activeTeamId;
+                return `
+                  <div class="list-row">
+                    <div>
+                      <strong>${esc(tm.name)}</strong> <span class="badge badge-fit">${esc(levelLabel(tm.level))}</span>
+                      <div style="font-size:0.78rem;color:var(--text-secondary)">${esc(tm.category)} • ${pCnt} παίκτες • ${mCnt} αγώνες</div>
+                    </div>
+                    <button class="btn btn-sm ${isActive ? 'btn-gold' : 'btn-secondary'}" onclick="window._ckActivateTeam('${s.id}','${tm.id}')">
+                      ${isActive ? '✓ Ενεργή' : 'Επιλογή'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
+
+  /* 11. REPORTS & OFFLINE BACKUP */
+  function renderReports(el) {
+    const players = teamPlayers();
+    const mts = teamMatches();
+    const wins = mts.filter(m => m.status === 'played' && Number(m.scoreFor) > Number(m.scoreAgainst)).length;
+    const draws = mts.filter(m => m.status === 'played' && Number(m.scoreFor) === Number(m.scoreAgainst)).length;
+    const losses = mts.filter(m => m.status === 'played' && Number(m.scoreFor) < Number(m.scoreAgainst)).length;
+
+    el.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">📊 ${t('navReports')}</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🛡️ Ασφάλεια Δεδομένων Συσκευής (Offline Backup)</span></div>
+        <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:0">
+          ${state.lang === 'el'
+            ? 'Όλα τα δεδομένα αποθηκεύονται τοπικά στη συσκευή σου. Κράτα τακτικά ένα αντίγραφο ασφαλείας (JSON) ώστε να μη χαθούν ποτέ οι σεζόν σου.'
+            : 'All data is stored locally on your device. Export a JSON backup regularly so your seasons are always safe.'}
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="window._ckExportJson()">⬇️ ${t('exportJson')}</button>
+          <label class="btn btn-secondary" style="cursor:pointer">
+            ⬆️ ${t('importJson')}
+            <input type="file" accept=".json" style="display:none" onchange="window._ckImportJson(event)"/>
+          </label>
+          <button class="btn btn-secondary" onclick="window._ckExportCsv()">📄 ${t('exportCsv')}</button>
+          <button class="btn btn-secondary" onclick="window.print()">🖨️ ${t('printReport')}</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📈 Απολογισμός Αγώνων & Παικτών</span></div>
+        <div class="grid-4" style="margin-bottom:12px">
+          <div class="stat-box"><div class="stat-val" style="color:var(--pitch-bright)">${wins}</div><div class="stat-lbl">Νίκες</div></div>
+          <div class="stat-box"><div class="stat-val">${draws}</div><div class="stat-lbl">Ισοπαλίες</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--danger)">${losses}</div><div class="stat-lbl">Ήττες</div></div>
+          <div class="stat-box"><div class="stat-val">${players.length}</div><div class="stat-lbl">Ρόστερ</div></div>
+        </div>
+        <div class="item-list">
+          ${players.map(p => `
+            <div class="list-row">
+              <strong>#${p.number} ${esc(p.name)} (${esc(p.pos)})</strong>
+              <span style="font-size:0.82rem;color:var(--text-secondary)">
+                Παρουσίες: <strong>${calcPlayerAttendance(p.id)}%</strong> | Λεπτά: <strong>${p.minutes || 0}'</strong> | Γκολ: <strong>${p.goals || 0}</strong> | Ασίστ: <strong>${p.assists || 0}</strong>
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==================== GLOBAL ACTION HANDLERS ==================== */
+  window._ckCloseModal = closeModal;
+  window._ckNav = navigate;
+
+  window._ckSubTab = function (section, tab) {
+    subTab[section] = tab;
+    renderView();
+  };
+
+  window._ckQuickAction = function (type) {
+    if (type === 'training') { navigate('training'); window._ckTrainingForm(); }
+    if (type === 'match') { navigate('matches'); window._ckMatchForm(); }
+    if (type === 'player') { navigate('squad'); subTab.squad = 'players'; renderView(); window._ckPlayerForm(); }
+    if (type === 'staff') { navigate('squad'); subTab.squad = 'staff'; renderView(); window._ckStaffForm(); }
+  };
+
+  window._ckDeleteItem = function (collection, id) {
+    state[collection] = state[collection].filter(x => x.id !== id);
+    saveState();
+    renderView();
+  };
+
+  /* Player Form */
+  window._ckPlayerForm = function (id) {
+    const p = id ? state.players.find(x => x.id === id) : { number: '', name: '', pos: 'CM', age: '', status: 'fit', minutes: 0, goals: 0, assists: 0, notes: '' };
+    openModal(`
+      <div class="card-title"><span>👕 ${id ? t('edit') : t('addPlayer')}</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label>${t('number')}</label><input id="fp-num" type="number" value="${p.number}"/></div>
+        <div class="form-group"><label>${t('position')}</label>
+          <select id="fp-pos">
+            ${['GK','CB','RB','LB','CDM','CM','CAM','RW','LW','ST'].map(pos => `<option value="${pos}" ${p.pos === pos ? 'selected' : ''}>${pos}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group full"><label>${t('name')}</label><input id="fp-name" value="${esc(p.name)}"/></div>
+        <div class="form-group"><label>${t('ageGroup')}</label><input id="fp-age" value="${esc(p.age)}" placeholder="π.χ. 2002 ή Κ15"/></div>
+        <div class="form-group"><label>${t('status')}</label>
+          <select id="fp-status">
+            <option value="fit" ${p.status === 'fit' ? 'selected' : ''}>${t('statusFit')}</option>
+            <option value="injured" ${p.status === 'injured' ? 'selected' : ''}>${t('statusInjured')}</option>
+            <option value="suspended" ${p.status === 'suspended' ? 'selected' : ''}>${t('statusSuspended')}</option>
+            <option value="doubtful" ${p.status === 'doubtful' ? 'selected' : ''}>${t('statusDoubtful')}</option>
+          </select>
+        </div>
+        <div class="form-group"><label>${t('minutes')}</label><input id="fp-min" type="number" value="${p.minutes || 0}"/></div>
+        <div class="form-group"><label>${t('goals')} / ${t('assists')}</label>
+          <div style="display:flex;gap:6px">
+            <input id="fp-goals" type="number" value="${p.goals || 0}" placeholder="G"/>
+            <input id="fp-assists" type="number" value="${p.assists || 0}" placeholder="A"/>
+          </div>
+        </div>
+        <div class="form-group full"><label>Σημειώσεις</label><input id="fp-notes" value="${esc(p.notes)}"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSavePlayer('${id || ''}')">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSavePlayer = function (id) {
+    const name = document.getElementById('fp-name').value.trim();
+    if (!name) return;
+    const obj = {
+      id: id || uid('p'),
+      teamId: state.activeTeamId,
+      number: Number(document.getElementById('fp-num').value) || 0,
+      name,
+      pos: document.getElementById('fp-pos').value,
+      age: document.getElementById('fp-age').value.trim(),
+      status: document.getElementById('fp-status').value,
+      minutes: Number(document.getElementById('fp-min').value) || 0,
+      goals: Number(document.getElementById('fp-goals').value) || 0,
+      assists: Number(document.getElementById('fp-assists').value) || 0,
+      notes: document.getElementById('fp-notes').value.trim()
+    };
+    if (id) {
+      const idx = state.players.findIndex(x => x.id === id);
+      if (idx > -1) state.players[idx] = obj;
+    } else {
+      state.players.push(obj);
+    }
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  /* Staff / Fitness Coach Form (Add & Edit) */
+  window._ckStaffForm = function (id) {
+    const s = id ? state.staff.find(x => x.id === id) : { name: '', role: 'Γυμναστής / Φυσική Κατάσταση', phone: '', notes: '' };
+    const commonRoles = [
+      'Πρώτος Προπονητής',
+      'Βοηθός Προπονητή',
+      'Γυμναστής / Φυσική Κατάσταση',
+      'Προπονητής Τερματοφυλάκων',
+      'Φυσικοθεραπευτής / Ιατρός',
+      'Γενικός Αρχηγός / Φροντιστής'
+    ];
+    openModal(`
+      <div class="card-title"><span>🧑‍🏫 ${id ? t('edit') : t('addStaff')}</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>${t('name')}</label><input id="fs-name" value="${esc(s.name)}" placeholder="π.χ. Γιάννης Παπαδάκης"/></div>
+        <div class="form-group"><label>Ρόλος / Ειδικότητα</label>
+          <input id="fs-role" list="staff-roles-list" value="${esc(s.role)}" placeholder="π.χ. Γυμναστής"/>
+          <datalist id="staff-roles-list">
+            ${commonRoles.map(r => `<option value="${r}">`).join('')}
+          </datalist>
+        </div>
+        <div class="form-group"><label>Τηλέφωνο</label><input id="fs-phone" value="${esc(s.phone || '')}" placeholder="69..."/></div>
+        <div class="form-group full"><label>Σημειώσεις / Αρμοδιότητες</label><input id="fs-notes" value="${esc(s.notes || '')}" placeholder="π.χ. Υπεύθυνος αποκατάστασης & εργομετρικών"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveStaff('${id || ''}')">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveStaff = function (id) {
+    const name = document.getElementById('fs-name').value.trim();
+    if (!name) return;
+    const obj = {
+      id: id || uid('st'),
+      teamId: state.activeTeamId,
+      name,
+      role: document.getElementById('fs-role').value.trim() || 'Συνεργάτης',
+      phone: document.getElementById('fs-phone').value.trim(),
+      notes: document.getElementById('fs-notes').value.trim()
+    };
+    if (id) {
+      const idx = state.staff.findIndex(x => x.id === id);
+      if (idx > -1) state.staff[idx] = obj;
+    } else {
+      state.staff.push(obj);
+    }
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  /* Training & 1-Tap Attendance */
+  window._ckTrainingForm = function () {
+    const today = new Date().toISOString().slice(0, 10);
+    openModal(`
+      <div class="card-title"><span>⏱️ ${t('addSession')}</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label>${t('date')}</label><input id="ftr-date" type="date" value="${today}"/></div>
+        <div class="form-group"><label>${t('time')}</label><input id="ftr-time" type="time" value="18:30"/></div>
+        <div class="form-group full"><label>Θέμα Προπόνησης</label><input id="ftr-focus" placeholder="π.χ. Ανάπτυξη & Τελειώματα"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveTraining()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveTraining = function () {
+    const att = {};
+    teamPlayers().forEach(p => {
+      att[p.id] = { status: p.status === 'injured' ? 'absent' : 'present', reason: p.status === 'injured' ? 'Τραυματισμός' : '' };
+    });
+    state.trainings.push({
+      id: uid('tr'),
+      teamId: state.activeTeamId,
+      date: document.getElementById('ftr-date').value,
+      time: document.getElementById('ftr-time').value,
+      focus: document.getElementById('ftr-focus').value.trim() || 'Προπόνηση',
+      attendance: att
+    });
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckAllPresent = function (trId) {
+    const tr = state.trainings.find(x => x.id === trId);
+    if (!tr) return;
+    tr.attendance = tr.attendance || {};
+    teamPlayers().forEach(p => { tr.attendance[p.id] = { status: 'present', reason: '' }; });
+    saveState();
+    renderView();
+  };
+
+  window._ckSetAtt = function (trId, pId, val) {
+    const tr = state.trainings.find(x => x.id === trId);
+    if (!tr) return;
+    tr.attendance[pId] = tr.attendance[pId] || { status: 'present', reason: '' };
+    tr.attendance[pId].status = val;
+    saveState(true);
+    renderView();
+  };
+
+  window._ckSetAttReason = function (trId, pId, val) {
+    const tr = state.trainings.find(x => x.id === trId);
+    if (!tr) return;
+    tr.attendance[pId] = tr.attendance[pId] || { status: 'present', reason: '' };
+    tr.attendance[pId].reason = val;
+    saveState(true);
+  };
+
+  window._ckDrillForm = function () {
+    openModal(`
+      <div class="card-title"><span>⚡ ${t('addDrill')}</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Τίτλος Άσκησης</label><input id="fd-title"/></div>
+        <div class="form-group"><label>Κατηγορία</label><input id="fd-cat" placeholder="Τακτική / Φυσ. Κατάσταση"/></div>
+        <div class="form-group"><label>Διάρκεια (λεπτά)</label><input id="fd-dur" type="number" value="15"/></div>
+        <div class="form-group full"><label>Περιγραφή</label><textarea id="fd-notes" rows="3"></textarea></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveDrill()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveDrill = function () {
+    const title = document.getElementById('fd-title').value.trim();
+    if (!title) return;
+    state.drills.push({
+      id: uid('d'),
+      teamId: state.activeTeamId,
+      title,
+      category: document.getElementById('fd-cat').value.trim(),
+      duration: Number(document.getElementById('fd-dur').value) || 15,
+      notes: document.getElementById('fd-notes').value.trim()
+    });
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  /* Matches, Squad Selection & Live Events */
+  window._ckMatchForm = function () {
+    const today = new Date().toISOString().slice(0, 10);
+    openModal(`
+      <div class="card-title"><span>⚽ ${t('addMatch')}</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>${t('opponent')}</label><input id="fm-opp"/></div>
+        <div class="form-group"><label>${t('date')}</label><input id="fm-date" type="date" value="${today}"/></div>
+        <div class="form-group"><label>${t('time')}</label><input id="fm-time" type="time" value="15:00"/></div>
+        <div class="form-group"><label>${t('venue')}</label>
+          <select id="fm-venue">
+            <option value="home">${t('home')}</option>
+            <option value="away">${t('away')}</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveMatch()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveMatch = function () {
+    const opponent = document.getElementById('fm-opp').value.trim();
+    if (!opponent) return;
+    state.matches.push({
+      id: uid('m'),
+      teamId: state.activeTeamId,
+      opponent,
+      date: document.getElementById('fm-date').value,
+      time: document.getElementById('fm-time').value,
+      venue: document.getElementById('fm-venue').value,
+      status: 'upcoming',
+      scoreFor: 0,
+      scoreAgainst: 0,
+      squad: {},
+      events: []
+    });
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckMatchScoreForm = function (mId) {
+    const m = state.matches.find(x => x.id === mId);
+    if (!m) return;
+    openModal(`
+      <div class="card-title"><span>⚽ vs ${esc(m.opponent)}</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label>${t('scoreFor')}</label><input id="fms-for" type="number" value="${m.scoreFor}"/></div>
+        <div class="form-group"><label>${t('scoreAgainst')}</label><input id="fms-ag" type="number" value="${m.scoreAgainst}"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveMatchScore('${mId}')">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveMatchScore = function (mId) {
+    const m = state.matches.find(x => x.id === mId);
+    if (!m) return;
+    m.scoreFor = Number(document.getElementById('fms-for').value) || 0;
+    m.scoreAgainst = Number(document.getElementById('fms-ag').value) || 0;
+    m.status = 'played';
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckMatchSquadModal = function (mId) {
+    const m = state.matches.find(x => x.id === mId);
+    if (!m) return;
+    m.squad = m.squad || {};
+    const players = teamPlayers();
+
+    openModal(`
+      <div class="card-title">
+        <span>📋 ${t('matchSquad')} — vs ${esc(m.opponent)}</span>
+        <button class="btn btn-sm btn-gold" onclick="window._ckCloseModal();window._ckRender()">✓</button>
+      </div>
+      <div class="item-list">
+        ${players.map(p => {
+          const role = m.squad[p.id] || 'out';
+          const warn = p.status !== 'fit' ? `⚠️ (${t('status' + p.status.charAt(0).toUpperCase() + p.status.slice(1))})` : '';
+          return `
+            <div class="list-row">
+              <div>
+                <strong>#${p.number} ${esc(p.name)}</strong> <span style="font-size:0.75rem;color:var(--danger)">${warn}</span>
+              </div>
+              <select style="width:auto;padding:5px 8px" onchange="window._ckSetMatchRole('${mId}','${p.id}',this.value)">
+                <option value="starter" ${role === 'starter' ? 'selected' : ''}>🟢 ${t('starter')}</option>
+                <option value="sub" ${role === 'sub' ? 'selected' : ''}>🟡 ${t('sub')}</option>
+                <option value="out" ${role === 'out' ? 'selected' : ''}>⚪ ${t('outSquad')}</option>
+              </select>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `);
+  };
+
+  window._ckRender = renderView;
+
+  window._ckSetMatchRole = function (mId, pId, val) {
+    const m = state.matches.find(x => x.id === mId);
+    if (!m) return;
+    m.squad[pId] = val;
+    saveState(true);
+  };
+
+  window._ckMatchEventModal = function (mId) {
+    const players = teamPlayers();
+    openModal(`
+      <div class="card-title"><span>⚡ ${t('logEvent')}</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Λεπτό (')</label><input id="fev-min" type="number" value="45"/></div>
+        <div class="form-group"><label>Τύπος</label>
+          <select id="fev-type">
+            <option value="goal">⚽ Γκολ</option>
+            <option value="assist">🅰️ Ασίστ</option>
+            <option value="yellow">🟨 Κίτρινη Κάρτα</option>
+            <option value="red">🟥 Κόκκινη Κάρτα</option>
+            <option value="sub">🔄 Αλλαγή</option>
+          </select>
+        </div>
+        <div class="form-group full"><label>Παίκτης</label>
+          <select id="fev-player">
+            ${players.map(p => `<option value="${p.id}">#${p.number} ${esc(p.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group full"><label>Σημείωση</label><input id="fev-note"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveMatchEvent('${mId}')">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveMatchEvent = function (mId) {
+    const m = state.matches.find(x => x.id === mId);
+    if (!m) return;
+    const type = document.getElementById('fev-type').value;
+    const playerId = document.getElementById('fev-player').value;
+    m.events = m.events || [];
+    m.events.push({
+      min: Number(document.getElementById('fev-min').value) || 1,
+      type,
+      playerId,
+      note: document.getElementById('fev-note').value.trim()
+    });
+    const pl = state.players.find(x => x.id === playerId);
+    if (pl) {
+      if (type === 'goal') { pl.goals = (pl.goals || 0) + 1; m.scoreFor = Number(m.scoreFor) + 1; }
+      if (type === 'assist') { pl.assists = (pl.assists || 0) + 1; }
+    }
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  /* Tactics Helpers */
+  window._ckTacColor = function (col) {
+    tacticState.drawColor = col;
+    showToast('🎨');
+  };
+
+  window._ckConfirmSaveTactic = function () {
+    const name = document.getElementById('f-tac-name').value.trim();
+    if (!name) return;
+    state.tactics.push({
+      id: uid('tac'),
+      teamId: state.activeTeamId,
+      name,
+      formation: tacticState.formation,
+      notes: document.getElementById('f-tac-notes').value.trim(),
+      homeTokens: JSON.parse(JSON.stringify(tacticState.homeTokens)),
+      paths: JSON.parse(JSON.stringify(tacticState.paths))
+    });
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckLoadTactic = function (id) {
+    const tc = state.tactics.find(x => x.id === id);
+    if (!tc) return;
+    tacticState.formation = tc.formation || '4-3-3';
+    if (tc.homeTokens) tacticState.homeTokens = JSON.parse(JSON.stringify(tc.homeTokens));
+    else initHomeTokens(true);
+    tacticState.paths = tc.paths ? JSON.parse(JSON.stringify(tc.paths)) : [];
+    renderView();
+    showToast('▶️ ' + tc.name);
+  };
+
+  /* Opponents, Calendar, Medical, Equipment Forms */
+  window._ckOpponentForm = function () {
+    openModal(`
+      <div class="card-title"><span>🔍 ${t('addOpponent')}</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label>${t('opponent')}</label><input id="fop-name"/></div>
+        <div class="form-group"><label>${t('formation')}</label><input id="fop-form" value="4-3-3"/></div>
+        <div class="form-group full"><label>${t('strengths')}</label><textarea id="fop-str" rows="2"></textarea></div>
+        <div class="form-group full"><label>${t('weaknesses')}</label><textarea id="fop-weak" rows="2"></textarea></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveOpp()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveOpp = function () {
+    const name = document.getElementById('fop-name').value.trim();
+    if (!name) return;
+    state.opponents.push({
+      id: uid('op'),
+      teamId: state.activeTeamId,
+      name,
+      formation: document.getElementById('fop-form').value.trim(),
+      strengths: document.getElementById('fop-str').value.trim(),
+      weaknesses: document.getElementById('fop-weak').value.trim()
+    });
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckCalForm = function () {
+    const today = new Date().toISOString().slice(0, 10);
+    openModal(`
+      <div class="card-title"><span>📅 ${t('addEvent')}</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Τίτλος</label><input id="fc-title"/></div>
+        <div class="form-group"><label>${t('date')}</label><input id="fc-date" type="date" value="${today}"/></div>
+        <div class="form-group"><label>${t('time')}</label><input id="fc-time" type="time" value="18:00"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveCal()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveCal = function () {
+    const title = document.getElementById('fc-title').value.trim();
+    if (!title) return;
+    state.calendar.push({
+      id: uid('c'),
+      teamId: state.activeTeamId,
+      title,
+      date: document.getElementById('fc-date').value,
+      time: document.getElementById('fc-time').value,
+      reminder: true
+    });
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckInjuryForm = function () {
+    const players = teamPlayers();
+    const today = new Date().toISOString().slice(0, 10);
+    openModal(`
+      <div class="card-title"><span>🩹 ${t('addInjury')}</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Παίκτης</label>
+          <select id="fij-pl">${players.map(p => `<option value="${p.id}">#${p.number} ${esc(p.name)}</option>`).join('')}</select>
+        </div>
+        <div class="form-group full"><label>Είδος Τραυματισμού</label><input id="fij-type" placeholder="π.χ. Θλάση δικεφάλου"/></div>
+        <div class="form-group"><label>Ημερομηνία</label><input id="fij-date" type="date" value="${today}"/></div>
+        <div class="form-group"><label>Εκτίμηση Επιστροφής</label><input id="fij-ret" type="date"/></div>
+        <div class="form-group full"><label>Σημειώσεις</label><input id="fij-notes"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveInjury()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveInjury = function () {
+    const playerId = document.getElementById('fij-pl').value;
+    const type = document.getElementById('fij-type').value.trim();
+    if (!type) return;
+    state.injuries.push({
+      id: uid('inj'),
+      teamId: state.activeTeamId,
+      playerId,
+      type,
+      date: document.getElementById('fij-date').value,
+      returnDate: document.getElementById('fij-ret').value,
+      notes: document.getElementById('fij-notes').value.trim()
+    });
+    const pl = state.players.find(x => x.id === playerId);
+    if (pl) pl.status = 'injured';
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckEvalForm = function () {
+    const players = teamPlayers();
+    const today = new Date().toISOString().slice(0, 10);
+    openModal(`
+      <div class="card-title"><span>⭐ ${t('addEval')}</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Παίκτης</label>
+          <select id="fev2-pl">${players.map(p => `<option value="${p.id}">#${p.number} ${esc(p.name)}</option>`).join('')}</select>
+        </div>
+        <div class="form-group"><label>Τεχνική (1-10)</label><input id="fev2-tech" type="number" min="1" max="10" value="7"/></div>
+        <div class="form-group"><label>Τακτική (1-10)</label><input id="fev2-tact" type="number" min="1" max="10" value="7"/></div>
+        <div class="form-group"><label>Φυσική Κατάσταση (1-10)</label><input id="fev2-phys" type="number" min="1" max="10" value="7"/></div>
+        <div class="form-group"><label>Νοοτροπία (1-10)</label><input id="fev2-ment" type="number" min="1" max="10" value="8"/></div>
+        <div class="form-group full"><label>Παρατηρήσεις</label><input id="fev2-notes"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveEval('${today}')">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveEval = function (today) {
+    state.evaluations.push({
+      id: uid('ev'),
+      teamId: state.activeTeamId,
+      playerId: document.getElementById('fev2-pl').value,
+      date: today,
+      tech: Number(document.getElementById('fev2-tech').value) || 7,
+      tact: Number(document.getElementById('fev2-tact').value) || 7,
+      phys: Number(document.getElementById('fev2-phys').value) || 7,
+      ment: Number(document.getElementById('fev2-ment').value) || 7,
+      notes: document.getElementById('fev2-notes').value.trim()
+    });
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckEquipForm = function () {
+    openModal(`
+      <div class="card-title"><span>🎒 ${t('addEquip')}</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Είδος</label><input id="feq-name"/></div>
+        <div class="form-group"><label>Ποσότητα</label><input id="feq-qty" type="number" value="10"/></div>
+        <div class="form-group"><label>Κατάσταση</label><input id="feq-cond" value="Καλή"/></div>
+        <div class="form-group"><label>Σημειώσεις</label><input id="feq-notes"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveEquip()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveEquip = function () {
+    const name = document.getElementById('feq-name').value.trim();
+    if (!name) return;
+    state.equipment.push({
+      id: uid('eq'),
+      teamId: state.activeTeamId,
+      name,
+      qty: Number(document.getElementById('feq-qty').value) || 1,
+      condition: document.getElementById('feq-cond').value.trim(),
+      notes: document.getElementById('feq-notes').value.trim()
+    });
+    saveState();
+    closeModal();
+    renderView();
+  };
+
+  window._ckEquipQty = function (id, delta) {
+    const item = state.equipment.find(x => x.id === id);
+    if (!item) return;
+    item.qty = Math.max(0, Number(item.qty) + delta);
+    saveState(true);
+    renderView();
+  };
+
+  /* Seasons & Teams Management */
+  window._ckSeasonForm = function () {
+    openModal(`
+      <div class="card-title"><span>📅 ${t('newSeasonBtn')}</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Όνομα Σεζόν</label><input id="fse-name" placeholder="π.χ. 2027 - 2028"/></div>
+        <div class="form-group full"><label>Σημειώσεις</label><input id="fse-notes"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveSeason()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveSeason = function () {
+    const name = document.getElementById('fse-name').value.trim();
+    if (!name) return;
+    const sId = uid('s');
+    const tId = uid('t');
+    state.seasons.unshift({ id: sId, name, notes: document.getElementById('fse-notes').value.trim() });
+    state.teams.push({ id: tId, seasonId: sId, name: 'Νέα Ομάδα (' + name + ')', level: 'amateur', category: 'Κύριο Τμήμα' });
+    state.activeSeasonId = sId;
+    state.activeTeamId = tId;
+    saveState();
+    populateContextSelectors();
+    closeModal();
+    renderView();
+  };
+
+  window._ckTeamForm = function () {
+    openModal(`
+      <div class="card-title"><span>🛡️ ${t('newTeamBtn')}</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Όνομα Ομάδας</label><input id="ftm-name" placeholder="π.χ. Κ17 ή Ανδρικό"/></div>
+        <div class="form-group"><label>Επίπεδο</label>
+          <select id="ftm-level">
+            <option value="academy">${t('levelAcademy')}</option>
+            <option value="youth">${t('levelYouth')}</option>
+            <option value="amateur" selected>${t('levelAmateur')}</option>
+            <option value="semipro">${t('levelSemiPro')}</option>
+            <option value="pro">${t('levelPro')}</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Κατηγορία / Τμήμα</label><input id="ftm-cat" placeholder="π.χ. Α' ΕΠΣ / U14"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveTeam()">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveTeam = function () {
+    const name = document.getElementById('ftm-name').value.trim();
+    if (!name) return;
+    const tId = uid('t');
+    state.teams.push({
+      id: tId,
+      seasonId: state.activeSeasonId,
+      name,
+      level: document.getElementById('ftm-level').value,
+      category: document.getElementById('ftm-cat').value.trim() || 'Τμήμα'
+    });
+    state.activeTeamId = tId;
+    saveState();
+    populateContextSelectors();
+    closeModal();
+    renderView();
+  };
+
+  window._ckActivateTeam = function (sId, tId) {
+    state.activeSeasonId = sId;
+    state.activeTeamId = tId;
+    saveState();
+    populateContextSelectors();
+    renderView();
+  };
+
+  window._ckCopyRoster = function () {
+    const srcSel = document.getElementById('copy-source-team');
+    if (!srcSel || !srcSel.value) return;
+    const srcPlayers = state.players.filter(p => p.teamId === srcSel.value);
+    srcPlayers.forEach(p => {
+      state.players.push({
+        ...p,
+        id: uid('p'),
+        teamId: state.activeTeamId,
+        minutes: 0,
+        goals: 0,
+        assists: 0,
+        status: 'fit'
+      });
+    });
+    saveState();
+    renderView();
+  };
+
+  /* Backup & Exports */
+  window._ckExportJson = function () {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `CoachKing_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+  };
+
+  window._ckImportJson = function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && parsed.seasons && parsed.teams) {
+          state = Object.assign({}, defaultData, parsed);
+          saveState();
+          applyThemeAndLang();
+          renderView();
+        }
+      } catch (err) {}
+    };
+    reader.readAsText(file);
+  };
+
+  window._ckExportCsv = function () {
+    const rows = [['Number', 'Name', 'Position', 'Status', 'Attendance%', 'Minutes', 'Goals', 'Assists']];
+    teamPlayers().forEach(p => {
+      rows.push([p.number, `"${p.name}"`, p.pos, p.status, calcPlayerAttendance(p.id), p.minutes || 0, p.goals || 0, p.assists || 0]);
+    });
+    const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `CoachKing_Squad_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  };
+
+  /* ==================== INIT ==================== */
+  applyThemeAndLang();
+  renderView();
+})();
+</script>
+</body>
+</html>
