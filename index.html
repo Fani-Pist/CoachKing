@@ -176,10 +176,10 @@
 
     .context-select-wrap {
       flex: 1;
-      min-width: 130px;
+      min-width: 155px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .context-label {
@@ -190,15 +190,45 @@
       font-weight: 700;
     }
 
+    .context-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
     .context-select {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       background: var(--bg-input);
       color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
+    }
+
+    .mini-action-btn {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 32px;
+      min-width: 32px;
+      padding: 0 7px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-action-btn.gold {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
     }
 
     /* Layout & Navigation */
@@ -754,22 +784,27 @@
     .token-lbl {
       position: absolute;
       top: 39px;
-      background: rgba(7, 23, 16, 0.92);
+      background: rgba(7, 23, 16, 0.94);
       color: #ffe57f;
-      border: 1px solid rgba(245, 196, 67, 0.45);
+      border: 1px solid rgba(245, 196, 67, 0.55);
       padding: 1px 6px;
       border-radius: 5px;
       font-size: 0.67rem;
       font-weight: 700;
       white-space: nowrap;
       pointer-events: none;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.45);
+    }
+
+    .token.opp .token-lbl {
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.5);
     }
 
     .pitch-text-note {
       position: absolute;
       transform: translate(-50%, -50%);
-      background: rgba(7, 23, 16, 0.9);
+      background: rgba(7, 23, 16, 0.92);
       color: #ffffff;
       border: 1.5px solid var(--gold);
       padding: 4px 9px;
@@ -889,20 +924,24 @@
     </div>
   </header>
 
-  <!-- Active Season & Team Context Bar -->
+  <!-- Active Season & Team Context Bar (With Direct + and ✏️ for BOTH Season and Team) -->
   <div class="context-bar">
     <div class="context-select-wrap">
       <span class="context-label" data-i18n="activeSeason">Ενεργή Σεζόν</span>
-      <select id="season-select" class="context-select"></select>
+      <div class="context-row">
+        <select id="season-select" class="context-select"></select>
+        <button class="mini-action-btn" id="edit-active-season-btn" title="Επεξεργασία Σεζόν">✏️</button>
+        <button class="mini-action-btn gold" id="add-season-quick-btn" title="Προσθήκη Νέας Σεζόν">+</button>
+      </div>
     </div>
     <div class="context-select-wrap" style="flex:1.4">
       <span class="context-label" data-i18n="activeTeam">Ενεργή Ομάδα</span>
-      <div style="display:flex;gap:5px;align-items:center">
+      <div class="context-row">
         <select id="team-select" class="context-select"></select>
-        <button class="btn btn-sm btn-secondary" id="edit-active-team-btn" title="Αλλαγή Ονόματος Ομάδας">✏️</button>
+        <button class="mini-action-btn" id="edit-active-team-btn" title="Επεξεργασία Ομάδας">✏️</button>
+        <button class="mini-action-btn gold" id="add-team-quick-btn" title="Προσθήκη Νέας Ομάδας">+</button>
       </div>
     </div>
-    <button class="btn btn-sm btn-secondary" id="quick-season-btn" data-i18n="manageSeasons">+ Σεζόν / Ομάδα</button>
   </div>
 
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
@@ -1091,9 +1130,8 @@
       greeting: 'Γεια σου, Γιώργο! 👑',
       dedication: 'Σχεδιάστηκε από τη Φανή για τον Γιώργο',
       installShort: 'Εφαρμογή',
-      activeSeason: 'Ενεργή Σεζόν',
+      activeSeason: 'Ενεργή Σεζόν (Χρονιά)',
       activeTeam: 'Ενεργή Ομάδα',
-      manageSeasons: '+ Σεζόν / Ομάδα',
       navDashboard: 'Αρχική & Ετοιμότητα',
       navSquad: 'Ρόστερ & Επιτελείο',
       navTraining: 'Προπονήσεις & Παρουσίες',
@@ -1119,7 +1157,6 @@
       newMatch: '+ Αγώνας',
       newPlayer: '+ Προσθήκη στο Ρόστερ',
       newStaffQuick: '+ Γυμναστής / Επιτελείο',
-      openTactics: 'Τακτικός Πίνακας',
       readinessTitle: 'Ετοιμότητα & Διαθεσιμότητα Ρόστερ',
       upcomingTitle: 'Επόμενα Ραντεβού & Υπενθυμίσεις',
       statusFit: 'Διαθέσιμος/η',
@@ -1185,13 +1222,14 @@
       addInjury: '+ Καταγραφή Τραυματισμού',
       addEval: '+ Αξιολόγηση',
       addEquip: '+ Είδος Αποθήκης',
-      newSeasonBtn: '+ Νέα Σεζόν',
+      newSeasonBtn: '+ Νέα Σεζόν / Χρονιά',
       newTeamBtn: '+ Νέα Ομάδα',
       copyRosterBtn: 'Αντιγραφή Ρόστερ από Άλλη Ομάδα',
       exportJson: 'Εξαγωγή Backup (JSON)',
       importJson: 'Επαναφορά Backup (JSON)',
       exportCsv: 'Εξαγωγή Ρόστερ (CSV)',
       printReport: 'Εκτύπωση / PDF Αναφοράς',
+      resetDataBtn: 'Επαναφορά Αρχικών Δεδομένων',
       levelAcademy: 'Ακαδημίες (U6-U12)',
       levelYouth: 'Παιδικό / Εφηβικό / Νεανίδων (U13-U19)',
       levelAmateur: 'Ερασιτεχνικό',
@@ -1202,9 +1240,8 @@
       greeting: 'Hello, George! 👑',
       dedication: 'Designed with love by Fani, for George',
       installShort: 'Install',
-      activeSeason: 'Active Season',
+      activeSeason: 'Active Season (Year)',
       activeTeam: 'Active Team',
-      manageSeasons: '+ Season / Team',
       navDashboard: 'Home & Readiness',
       navSquad: 'Squad & Staff',
       navTraining: 'Trainings & Attendance',
@@ -1230,7 +1267,6 @@
       newMatch: '+ Match',
       newPlayer: '+ Add Player',
       newStaffQuick: '+ Trainer / Staff',
-      openTactics: 'Tactical Board',
       readinessTitle: 'Squad Readiness & Availability',
       upcomingTitle: 'Upcoming Schedule & Reminders',
       statusFit: 'Available',
@@ -1296,13 +1332,14 @@
       addInjury: '+ Log Injury',
       addEval: '+ Player Evaluation',
       addEquip: '+ Inventory Item',
-      newSeasonBtn: '+ New Season',
+      newSeasonBtn: '+ New Season / Year',
       newTeamBtn: '+ New Team',
       copyRosterBtn: 'Copy Roster from Another Team',
       exportJson: 'Export Backup (JSON)',
       importJson: 'Restore Backup (JSON)',
       exportCsv: 'Export Squad CSV',
       printReport: 'Print / PDF Report',
+      resetDataBtn: 'Reset Default Data',
       levelAcademy: 'Academy (U6-U12)',
       levelYouth: 'Youth / Girls & Boys (U13-U19)',
       levelAmateur: 'Amateur',
@@ -1312,7 +1349,7 @@
   };
 
   /* ==================== STATE & DEFAULT DATA ==================== */
-  const STORAGE_KEY = 'coachking_app_data_v5';
+  const STORAGE_KEY = 'coachking_v5';
 
   const defaultData = {
     lang: 'el',
@@ -1325,9 +1362,8 @@
     ],
     teams: [
       { id: 't_women', seasonId: 's_2026', name: 'Γυναικεία Ομάδα', level: 'semipro', category: 'Γυναικεία Ομάδα' },
-      { id: 't_girls', seasonId: 's_2026', name: 'Νεανίδων / Κορασίδων', level: 'youth', category: 'Νεανίδων / Κορασίδων' },
       { id: 't_main', seasonId: 's_2026', name: 'Ανδρική Ομάδα', level: 'amateur', category: 'Ανδρική Ομάδα' },
-      { id: 't_u15', seasonId: 's_2026', name: 'Παιδικό / Εφηβικό Κ15', level: 'youth', category: 'Παιδικό / Εφηβικό' },
+      { id: 't_u15', seasonId: 's_2026', name: 'Παιδικό / Νεανίδων Κ15', level: 'youth', category: 'Παιδικό / Εφηβικό / Νεανίδων' },
       { id: 't_old', seasonId: 's_2025', name: 'Γυναικεία Ομάδα (25-26)', level: 'semipro', category: 'Γυναικεία Ομάδα' }
     ],
     players: [
@@ -1493,7 +1529,14 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return Object.assign({}, defaultData, parsed);
+        const merged = Object.assign({}, defaultData, parsed);
+        if (!Array.isArray(merged.seasons) || merged.seasons.length === 0) {
+          merged.seasons = JSON.parse(JSON.stringify(defaultData.seasons));
+        }
+        if (!Array.isArray(merged.teams) || merged.teams.length === 0) {
+          merged.teams = JSON.parse(JSON.stringify(defaultData.teams));
+        }
+        return merged;
       }
     } catch (e) {}
     return JSON.parse(JSON.stringify(defaultData));
@@ -1542,6 +1585,10 @@
     const seasonSel = document.getElementById('season-select');
     const teamSel = document.getElementById('team-select');
 
+    if (!state.seasons.some(s => s.id === state.activeSeasonId) && state.seasons.length > 0) {
+      state.activeSeasonId = state.seasons[0].id;
+    }
+
     seasonSel.innerHTML = state.seasons.map(s =>
       `<option value="${s.id}" ${s.id === state.activeSeasonId ? 'selected' : ''}>${esc(s.name)}</option>`
     ).join('');
@@ -1550,6 +1597,7 @@
     if (seasonTeams.length === 0 && state.teams.length > 0) {
       state.activeTeamId = state.teams[0].id;
       state.activeSeasonId = state.teams[0].seasonId;
+      seasonSel.value = state.activeSeasonId;
       seasonTeams = state.teams.filter(tm => tm.seasonId === state.activeSeasonId);
     }
 
@@ -1709,11 +1757,21 @@
     renderView();
   });
 
+  document.getElementById('edit-active-season-btn').addEventListener('click', () => {
+    window._ckSeasonForm(state.activeSeasonId);
+  });
+
+  document.getElementById('add-season-quick-btn').addEventListener('click', () => {
+    window._ckSeasonForm();
+  });
+
   document.getElementById('edit-active-team-btn').addEventListener('click', () => {
     window._ckTeamForm(state.activeTeamId);
   });
 
-  document.getElementById('quick-season-btn').addEventListener('click', () => navigate('seasons'));
+  document.getElementById('add-team-quick-btn').addEventListener('click', () => {
+    window._ckTeamForm();
+  });
 
   document.getElementById('install-btn').addEventListener('click', async () => {
     if (deferredPrompt) {
@@ -1789,7 +1847,7 @@
         </div>
         <div class="welcome-meta">
           <span style="cursor:pointer" onclick="window._ckTeamForm('${activeTeam ? activeTeam.id : ''}')">🏆 <strong>${esc(activeTeam ? activeTeam.name : '')}</strong> (${esc(activeTeam ? activeTeam.category : '')}) ✏️</span>
-          <span>📅 ${esc(activeSeason ? activeSeason.name : '')}</span>
+          <span style="cursor:pointer" onclick="window._ckSeasonForm('${activeSeason ? activeSeason.id : ''}')">📅 ${esc(activeSeason ? activeSeason.name : '')} ✏️</span>
           <span>✅ ${fitCount}/${players.length} ${t('fitPlayers')}</span>
         </div>
       </div>
@@ -1986,8 +2044,9 @@
                     <span>📅 ${esc(tr.date)} • ⏰ ${esc(tr.time)}</span>
                     <div style="font-size:0.85rem;color:var(--gold);margin-top:2px">${esc(tr.focus)}</div>
                   </div>
-                  <div style="display:flex;gap:6px">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
                     <button class="btn btn-sm" onclick="window._ckAllPresent('${tr.id}')">${t('allPresent')}</button>
+                    <button class="btn btn-sm btn-secondary" onclick="window._ckTrainingForm('${tr.id}')">✏️</button>
                     <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('trainings','${tr.id}')">🗑️</button>
                   </div>
                 </div>
@@ -2026,7 +2085,10 @@
                 <strong>${esc(d.title)}</strong> <span class="badge badge-gold">${esc(d.category)} • ${d.duration}'</span>
                 <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px">${esc(d.notes)}</div>
               </div>
-              <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('drills','${d.id}')">🗑️</button>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-secondary" onclick="window._ckDrillForm('${d.id}')">✏️</button>
+                <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('drills','${d.id}')">🗑️</button>
+              </div>
             </div>
           `).join('')}
         </div>
@@ -2058,9 +2120,9 @@
                   <strong style="font-size:1.05rem;margin-left:6px">vs ${esc(m.opponent)}</strong>
                   <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:3px">📅 ${esc(m.date)} • ⏰ ${esc(m.time)}</div>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px">
+                <div style="display:flex;align-items:center;gap:6px">
                   <div style="font-size:1.35rem;font-weight:900;color:var(--gold)">${m.scoreFor} - ${m.scoreAgainst}</div>
-                  <button class="btn btn-sm btn-secondary" onclick="window._ckMatchScoreForm('${m.id}')">✏️</button>
+                  <button class="btn btn-sm btn-secondary" onclick="window._ckMatchForm('${m.id}')" title="Επεξεργασία Αγώνα">✏️</button>
                   <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('matches','${m.id}')">🗑️</button>
                 </div>
               </div>
@@ -2079,10 +2141,13 @@
 
               ${(m.events && m.events.length) ? `
                 <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:4px">
-                  ${m.events.map(ev => {
+                  ${m.events.map((ev, idx) => {
                     const pl = players.find(x => x.id === ev.playerId);
                     const icon = ev.type === 'goal' ? '⚽' : ev.type === 'assist' ? '🅰️' : ev.type === 'yellow' ? '🟨' : ev.type === 'red' ? '🟥' : '🔄';
-                    return `<div style="font-size:0.82rem">${icon} <strong>${ev.min}'</strong> ${pl ? esc(pl.name) : ''} <span style="color:var(--text-muted)">${esc(ev.note || '')}</span></div>`;
+                    return `<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.82rem">
+                      <span>${icon} <strong>${ev.min}'</strong> ${pl ? esc(pl.name) : ''} <span style="color:var(--text-muted)">${esc(ev.note || '')}</span></span>
+                      <button class="btn btn-sm btn-danger" style="padding:2px 6px;font-size:0.7rem" onclick="window._ckDeleteMatchEvent('${m.id}',${idx})">✕</button>
+                    </div>`;
                   }).join('')}
                 </div>
               ` : ''}
@@ -2098,7 +2163,9 @@
     '4-3-3': [[50,90],[18,72],[38,76],[62,76],[82,72],[50,56],[30,48],[70,48],[18,26],[50,20],[82,26]],
     '4-4-2': [[50,90],[18,72],[38,76],[62,76],[82,72],[18,48],[40,52],[60,52],[82,48],[38,22],[62,22]],
     '4-2-3-1': [[50,90],[18,72],[38,76],[62,76],[82,72],[38,58],[62,58],[20,38],[50,36],[80,38],[50,18]],
-    '3-5-2': [[50,90],[28,76],[50,78],[72,76],[14,50],[34,54],[50,46],[66,54],[86,50],[38,22],[62,22]]
+    '3-5-2': [[50,90],[28,76],[50,78],[72,76],[14,50],[34,54],[50,46],[66,54],[86,50],[38,22],[62,22]],
+    '3-4-3': [[50,90],[26,76],[50,78],[74,76],[16,52],[38,54],[62,54],[84,52],[20,25],[50,20],[80,25]],
+    '4-1-4-1': [[50,90],[18,72],[38,76],[62,76],[82,72],[50,62],[18,44],[39,46],[61,46],[82,44],[50,20]]
   };
 
   let tacticState = {
@@ -2109,8 +2176,8 @@
     paths: [],
     homeTokens: [],
     oppTokens: [
-      { id: 'o1', num: 1, x: 50, y: 8 }, { id: 'o2', num: 4, x: 35, y: 22 }, { id: 'o3', num: 5, x: 65, y: 22 },
-      { id: 'o4', num: 6, x: 50, y: 36 }, { id: 'o5', num: 9, x: 50, y: 52 }
+      { id: 'o1', num: 1, name: '', x: 50, y: 8 }, { id: 'o2', num: 4, name: '', x: 35, y: 22 }, { id: 'o3', num: 5, name: '', x: 65, y: 22 },
+      { id: 'o4', num: 6, name: '', x: 50, y: 36 }, { id: 'o5', num: 9, name: '', x: 50, y: 52 }
     ],
     textLabels: [],
     ball: { x: 50, y: 50 }
@@ -2160,8 +2227,8 @@
           <button class="btn btn-sm btn-gold" id="tac-share">${t('sharePitch')}</button>
         </div>
 
-        <p style="text-align:center;font-size:0.74rem;color:var(--text-muted);margin:0 0 8px">
-          ${state.lang === 'el' ? '💡 Σύρε τα πιόνια • Πάτησε πάνω σε πιόνι για να γράψεις/διαλέξεις όνομα • Πρόσθεσε κείμενο μέσα στο γήπεδο' : '💡 Drag tokens • Tap a token to edit/pick player name • Add custom text on pitch'}
+        <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin:0 0 8px">
+          ${state.lang === 'el' ? '💡 Πάτησε πάνω σε οποιοδήποτε πιόνι για να γράψεις ή να αλλάξεις όνομα & αριθμό • Σύρε για θέση' : '💡 Tap any token to type or change player name & number • Drag to move'}
         </p>
 
         <div class="pitch-wrap" id="pitch-wrap">
@@ -2190,7 +2257,8 @@
                 <div style="font-size:0.8rem;color:var(--text-secondary)">${esc(tc.notes || '')}</div>
               </div>
               <div style="display:flex;gap:6px">
-                <button class="btn btn-sm btn-secondary" onclick="window._ckLoadTactic('${tc.id}')">▶️</button>
+                <button class="btn btn-sm btn-secondary" onclick="window._ckLoadTactic('${tc.id}')" title="Φόρτωση στο Γήπεδο">▶️</button>
+                <button class="btn btn-sm btn-secondary" onclick="window._ckEditSavedTactic('${tc.id}')" title="Επεξεργασία">✏️</button>
                 <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('tactics','${tc.id}')">🗑️</button>
               </div>
             </div>
@@ -2593,7 +2661,7 @@
     }, 'image/png');
   }
 
-  /* Tap Token: Either Type Custom Name/Number directly OR Pick from Squad Roster */
+  /* Tap Token: Type Custom Name/Number directly OR Pick from Squad Roster */
   window._ckPickTokenPlayer = function (group, tokenId) {
     const arr = group === 'home' ? tacticState.homeTokens : tacticState.oppTokens;
     const tk = arr.find(x => x.id === tokenId);
@@ -2734,7 +2802,10 @@
                   <div style="font-size:0.8rem;color:var(--text-secondary)">Από: ${esc(ij.date)} • Επιστροφή: <strong>${esc(ij.returnDate || '—')}</strong></div>
                   <div style="font-size:0.78rem;color:var(--text-muted)">${esc(ij.notes)}</div>
                 </div>
-                <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('injuries','${ij.id}')">🗑️</button>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-sm btn-secondary" onclick="window._ckInjuryForm('${ij.id}')">✏️</button>
+                  <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('injuries','${ij.id}')">🗑️</button>
+                </div>
               </div>
             `;
           }).join('')}
@@ -2748,7 +2819,10 @@
               <div class="card">
                 <div class="card-title">
                   <div><strong>${pl ? esc(pl.name) : '—'}</strong> <span class="badge badge-gold">Μ.Ο. ${avg}/10</span></div>
-                  <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('evaluations','${ev.id}')">🗑️</button>
+                  <div style="display:flex;gap:6px">
+                    <button class="btn btn-sm btn-secondary" onclick="window._ckEvalForm('${ev.id}')">✏️</button>
+                    <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('evaluations','${ev.id}')">🗑️</button>
+                  </div>
                 </div>
                 <div style="font-size:0.8rem;color:var(--text-secondary)">
                   Τεχνική: <strong>${ev.tech}</strong> • Τακτική: <strong>${ev.tact}</strong> • Φυσ. Κατάσταση: <strong>${ev.phys}</strong> • Νοοτροπία: <strong>${ev.ment}</strong>
@@ -2780,6 +2854,7 @@
             <div style="display:flex;gap:6px">
               <button class="btn btn-sm btn-secondary" onclick="window._ckEquipQty('${eq.id}',1)">+1</button>
               <button class="btn btn-sm btn-secondary" onclick="window._ckEquipQty('${eq.id}',-1)">-1</button>
+              <button class="btn btn-sm btn-secondary" onclick="window._ckEquipForm('${eq.id}')">✏️</button>
               <button class="btn btn-sm btn-danger" onclick="window._ckDeleteItem('equipment','${eq.id}')">🗑️</button>
             </div>
           </div>
@@ -2788,7 +2863,7 @@
     `;
   }
 
-  /* 10. SEASONS & HISTORY (ALL LEVELS + WOMEN'S / MEN'S / YOUTH) */
+  /* 10. SEASONS & HISTORY (DYNAMIC SEASONS, WOMEN'S / MEN'S / YOUTH TEAMS, FULL EDITING) */
   function renderSeasons(el) {
     el.innerHTML = `
       <div class="section-header">
@@ -2818,7 +2893,11 @@
           <div class="card">
             <div class="card-title">
               <span>📅 Σεζόν: <strong>${esc(s.name)}</strong></span>
-              <span class="badge badge-gold">${sTeams.length} Ομάδες</span>
+              <div style="display:flex;gap:6px;align-items:center">
+                <span class="badge badge-gold">${sTeams.length} Ομάδες</span>
+                <button class="btn btn-sm btn-secondary" onclick="window._ckSeasonForm('${s.id}')" title="Επεξεργασία Σεζόν">✏️</button>
+                ${state.seasons.length > 1 ? `<button class="btn btn-sm btn-danger" onclick="window._ckDeleteSeason('${s.id}')" title="Διαγραφή Σεζόν">🗑️</button>` : ''}
+              </div>
             </div>
             <p style="font-size:0.8rem;color:var(--text-secondary);margin:0 0 10px">${esc(s.notes || '')}</p>
             <div class="item-list">
@@ -2833,7 +2912,7 @@
                       <div style="font-size:0.78rem;color:var(--text-secondary)">${esc(levelLabel(tm.level))} • ${pCnt} στο ρόστερ • ${mCnt} αγώνες</div>
                     </div>
                     <div style="display:flex;gap:6px">
-                      <button class="btn btn-sm btn-secondary" onclick="window._ckTeamForm('${tm.id}')" title="Αλλαγή Ονόματος Ομάδας">✏️</button>
+                      <button class="btn btn-sm btn-secondary" onclick="window._ckTeamForm('${tm.id}')" title="Επεξεργασία Ομάδας">✏️</button>
                       <button class="btn btn-sm ${isActive ? 'btn-gold' : 'btn-secondary'}" onclick="window._ckActivateTeam('${s.id}','${tm.id}')">
                         ${isActive ? '✓ Ενεργή' : 'Επιλογή'}
                       </button>
@@ -2876,6 +2955,7 @@
           </label>
           <button class="btn btn-secondary" onclick="window._ckExportCsv()">📄 ${t('exportCsv')}</button>
           <button class="btn btn-secondary" onclick="window.print()">🖨️ ${t('printReport')}</button>
+          <button class="btn btn-danger" onclick="window._ckResetDataConfirm()">🔄 ${t('resetDataBtn')}</button>
         </div>
       </div>
 
@@ -2996,7 +3076,7 @@
     renderView();
   };
 
-  /* Staff / Trainers Form (Add & Edit) */
+  /* Staff / Trainers Form */
   window._ckStaffForm = function (id) {
     const s = id ? state.staff.find(x => x.id === id) : { name: '', role: 'Γυμναστής', phone: '', notes: '' };
     openModal(`
@@ -3036,36 +3116,38 @@
     renderView();
   };
 
-  /* Training & 1-Tap Attendance */
-  window._ckTrainingForm = function () {
+  /* Training & Drills (Add & Edit) */
+  window._ckTrainingForm = function (id) {
     const today = new Date().toISOString().slice(0, 10);
+    const tr = id ? state.trainings.find(x => x.id === id) : { date: today, time: '18:30', focus: '' };
     openModal(`
-      <div class="card-title"><span>⏱️ ${t('addSession')}</span></div>
+      <div class="card-title"><span>⏱️ ${id ? t('edit') : t('addSession')}</span></div>
       <div class="form-grid">
-        <div class="form-group"><label>${t('date')}</label><input id="ftr-date" type="date" value="${today}"/></div>
-        <div class="form-group"><label>${t('time')}</label><input id="ftr-time" type="time" value="18:30"/></div>
-        <div class="form-group full"><label>Θέμα Προπόνησης</label><input id="ftr-focus" placeholder="π.χ. Ανάπτυξη & Τελειώματα"/></div>
+        <div class="form-group"><label>${t('date')}</label><input id="ftr-date" type="date" value="${esc(tr.date)}"/></div>
+        <div class="form-group"><label>${t('time')}</label><input id="ftr-time" type="time" value="${esc(tr.time)}"/></div>
+        <div class="form-group full"><label>Θέμα Προπόνησης</label><input id="ftr-focus" value="${esc(tr.focus)}" placeholder="π.χ. Ανάπτυξη & Τελειώματα"/></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
         <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
-        <button class="btn btn-gold" onclick="window._ckSaveTraining()">${t('save')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveTraining('${id || ''}')">${t('save')}</button>
       </div>
     `);
   };
 
-  window._ckSaveTraining = function () {
-    const att = {};
-    teamPlayers().forEach(p => {
-      att[p.id] = { status: p.status === 'injured' ? 'absent' : 'present', reason: p.status === 'injured' ? 'Τραυματισμός' : '' };
-    });
-    state.trainings.push({
-      id: uid('tr'),
-      teamId: state.activeTeamId,
-      date: document.getElementById('ftr-date').value,
-      time: document.getElementById('ftr-time').value,
-      focus: document.getElementById('ftr-focus').value.trim() || 'Προπόνηση',
-      attendance: att
-    });
+  window._ckSaveTraining = function (id) {
+    const date = document.getElementById('ftr-date').value;
+    const time = document.getElementById('ftr-time').value;
+    const focus = document.getElementById('ftr-focus').value.trim() || 'Προπόνηση';
+    if (id) {
+      const tr = state.trainings.find(x => x.id === id);
+      if (tr) { tr.date = date; tr.time = time; tr.focus = focus; }
+    } else {
+      const att = {};
+      teamPlayers().forEach(p => {
+        att[p.id] = { status: p.status === 'injured' ? 'absent' : 'present', reason: p.status === 'injured' ? 'Τραυματισμός' : '' };
+      });
+      state.trainings.push({ id: uid('tr'), teamId: state.activeTeamId, date, time, focus, attendance: att });
+    }
     saveState();
     closeModal();
     renderView();
@@ -3097,106 +3179,116 @@
     saveState(true);
   };
 
-  window._ckDrillForm = function () {
+  window._ckDrillForm = function (id) {
+    const d = id ? state.drills.find(x => x.id === id) : { title: '', category: '', duration: 15, notes: '' };
     openModal(`
-      <div class="card-title"><span>⚡ ${t('addDrill')}</span></div>
+      <div class="card-title"><span>⚡ ${id ? t('edit') : t('addDrill')}</span></div>
       <div class="form-grid">
-        <div class="form-group full"><label>Τίτλος Άσκησης</label><input id="fd-title"/></div>
-        <div class="form-group"><label>Κατηγορία</label><input id="fd-cat" placeholder="Τακτική / Φυσ. Κατάσταση"/></div>
-        <div class="form-group"><label>Διάρκεια (λεπτά)</label><input id="fd-dur" type="number" value="15"/></div>
-        <div class="form-group full"><label>Περιγραφή</label><textarea id="fd-notes" rows="3"></textarea></div>
+        <div class="form-group full"><label>Τίτλος Άσκησης</label><input id="fd-title" value="${esc(d.title)}"/></div>
+        <div class="form-group"><label>Κατηγορία</label><input id="fd-cat" value="${esc(d.category)}" placeholder="Τακτική / Φυσ. Κατάσταση"/></div>
+        <div class="form-group"><label>Διάρκεια (λεπτά)</label><input id="fd-dur" type="number" value="${d.duration}"/></div>
+        <div class="form-group full"><label>Περιγραφή</label><textarea id="fd-notes" rows="3">${esc(d.notes)}</textarea></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
         <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
-        <button class="btn btn-gold" onclick="window._ckSaveDrill()">${t('save')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveDrill('${id || ''}')">${t('save')}</button>
       </div>
     `);
   };
 
-  window._ckSaveDrill = function () {
+  window._ckSaveDrill = function (id) {
     const title = document.getElementById('fd-title').value.trim();
     if (!title) return;
-    state.drills.push({
-      id: uid('d'),
+    const obj = {
+      id: id || uid('d'),
       teamId: state.activeTeamId,
       title,
       category: document.getElementById('fd-cat').value.trim(),
       duration: Number(document.getElementById('fd-dur').value) || 15,
       notes: document.getElementById('fd-notes').value.trim()
-    });
+    };
+    if (id) {
+      const idx = state.drills.findIndex(x => x.id === id);
+      if (idx > -1) state.drills[idx] = obj;
+    } else {
+      state.drills.push(obj);
+    }
     saveState();
     closeModal();
     renderView();
   };
 
-  /* Matches, Squad Selection, Share Squad & Live Events */
-  window._ckMatchForm = function () {
+  /* Matches (Add & Full Edit: Opponent, Date, Time, Venue, Score) */
+  window._ckMatchForm = function (id) {
     const today = new Date().toISOString().slice(0, 10);
+    const m = id ? state.matches.find(x => x.id === id) : { opponent: '', date: today, time: '15:00', venue: 'home', scoreFor: 0, scoreAgainst: 0 };
     openModal(`
-      <div class="card-title"><span>⚽ ${t('addMatch')}</span></div>
+      <div class="card-title"><span>⚽ ${id ? t('edit') : t('addMatch')}</span></div>
       <div class="form-grid">
-        <div class="form-group full"><label>${t('opponent')}</label><input id="fm-opp"/></div>
-        <div class="form-group"><label>${t('date')}</label><input id="fm-date" type="date" value="${today}"/></div>
-        <div class="form-group"><label>${t('time')}</label><input id="fm-time" type="time" value="15:00"/></div>
+        <div class="form-group full"><label>${t('opponent')}</label><input id="fm-opp" value="${esc(m.opponent)}"/></div>
+        <div class="form-group"><label>${t('date')}</label><input id="fm-date" type="date" value="${esc(m.date)}"/></div>
+        <div class="form-group"><label>${t('time')}</label><input id="fm-time" type="time" value="${esc(m.time)}"/></div>
         <div class="form-group"><label>${t('venue')}</label>
           <select id="fm-venue">
-            <option value="home">${t('home')}</option>
-            <option value="away">${t('away')}</option>
+            <option value="home" ${m.venue === 'home' ? 'selected' : ''}>${t('home')}</option>
+            <option value="away" ${m.venue === 'away' ? 'selected' : ''}>${t('away')}</option>
           </select>
+        </div>
+        <div class="form-group"><label>${t('scoreFor')} - ${t('scoreAgainst')}</label>
+          <div style="display:flex;gap:6px">
+            <input id="fm-for" type="number" value="${m.scoreFor || 0}"/>
+            <input id="fm-ag" type="number" value="${m.scoreAgainst || 0}"/>
+          </div>
         </div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
         <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
-        <button class="btn btn-gold" onclick="window._ckSaveMatch()">${t('save')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveMatch('${id || ''}')">${t('save')}</button>
       </div>
     `);
   };
 
-  window._ckSaveMatch = function () {
+  window._ckSaveMatch = function (id) {
     const opponent = document.getElementById('fm-opp').value.trim();
     if (!opponent) return;
-    state.matches.push({
-      id: uid('m'),
-      teamId: state.activeTeamId,
-      opponent,
-      date: document.getElementById('fm-date').value,
-      time: document.getElementById('fm-time').value,
-      venue: document.getElementById('fm-venue').value,
-      status: 'upcoming',
-      scoreFor: 0,
-      scoreAgainst: 0,
-      squad: {},
-      events: []
-    });
+    const scoreFor = Number(document.getElementById('fm-for').value) || 0;
+    const scoreAgainst = Number(document.getElementById('fm-ag').value) || 0;
+    if (id) {
+      const m = state.matches.find(x => x.id === id);
+      if (m) {
+        m.opponent = opponent;
+        m.date = document.getElementById('fm-date').value;
+        m.time = document.getElementById('fm-time').value;
+        m.venue = document.getElementById('fm-venue').value;
+        m.scoreFor = scoreFor;
+        m.scoreAgainst = scoreAgainst;
+        if (scoreFor > 0 || scoreAgainst > 0) m.status = 'played';
+      }
+    } else {
+      state.matches.push({
+        id: uid('m'),
+        teamId: state.activeTeamId,
+        opponent,
+        date: document.getElementById('fm-date').value,
+        time: document.getElementById('fm-time').value,
+        venue: document.getElementById('fm-venue').value,
+        status: (scoreFor > 0 || scoreAgainst > 0) ? 'played' : 'upcoming',
+        scoreFor,
+        scoreAgainst,
+        squad: {},
+        events: []
+      });
+    }
     saveState();
     closeModal();
     renderView();
   };
 
-  window._ckMatchScoreForm = function (mId) {
+  window._ckDeleteMatchEvent = function (mId, idx) {
     const m = state.matches.find(x => x.id === mId);
-    if (!m) return;
-    openModal(`
-      <div class="card-title"><span>⚽ vs ${esc(m.opponent)}</span></div>
-      <div class="form-grid">
-        <div class="form-group"><label>${t('scoreFor')}</label><input id="fms-for" type="number" value="${m.scoreFor}"/></div>
-        <div class="form-group"><label>${t('scoreAgainst')}</label><input id="fms-ag" type="number" value="${m.scoreAgainst}"/></div>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
-        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
-        <button class="btn btn-gold" onclick="window._ckSaveMatchScore('${mId}')">${t('save')}</button>
-      </div>
-    `);
-  };
-
-  window._ckSaveMatchScore = function (mId) {
-    const m = state.matches.find(x => x.id === mId);
-    if (!m) return;
-    m.scoreFor = Number(document.getElementById('fms-for').value) || 0;
-    m.scoreAgainst = Number(document.getElementById('fms-ag').value) || 0;
-    m.status = 'played';
+    if (!m || !m.events) return;
+    m.events.splice(idx, 1);
     saveState();
-    closeModal();
     renderView();
   };
 
@@ -3354,6 +3446,33 @@
     renderView();
   };
 
+  window._ckEditSavedTactic = function (id) {
+    const tc = state.tactics.find(x => x.id === id);
+    if (!tc) return;
+    openModal(`
+      <div class="card-title"><span>✏️ Επεξεργασία Τακτικής</span></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>${t('name')}</label><input id="ftac-ed-name" value="${esc(tc.name)}"/></div>
+        <div class="form-group full"><label>Σημειώσεις</label><textarea id="ftac-ed-notes" rows="3">${esc(tc.notes || '')}</textarea></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveEditedTactic('${id}')">${t('save')}</button>
+      </div>
+    `);
+  };
+
+  window._ckSaveEditedTactic = function (id) {
+    const tc = state.tactics.find(x => x.id === id);
+    if (tc) {
+      tc.name = document.getElementById('ftac-ed-name').value.trim() || tc.name;
+      tc.notes = document.getElementById('ftac-ed-notes').value.trim();
+    }
+    saveState();
+    closeModal();
+    renderView();
+  };
+
   window._ckLoadTactic = function (id) {
     const tc = state.tactics.find(x => x.id === id);
     if (!tc) return;
@@ -3366,7 +3485,7 @@
     showToast('▶️ ' + tc.name);
   };
 
-  /* Opponents, Calendar, Medical, Equipment Forms (with Edit support) */
+  /* Opponents, Calendar, Medical, Equipment Forms (with full Edit support) */
   window._ckOpponentForm = function (id) {
     const o = id ? state.opponents.find(x => x.id === id) : { name: '', formation: '4-3-3', strengths: '', weaknesses: '' };
     openModal(`
@@ -3445,113 +3564,134 @@
     renderView();
   };
 
-  window._ckInjuryForm = function () {
+  window._ckInjuryForm = function (id) {
     const players = teamPlayers();
     const today = new Date().toISOString().slice(0, 10);
+    const ij = id ? state.injuries.find(x => x.id === id) : { playerId: players[0] ? players[0].id : '', type: '', date: today, returnDate: '', notes: '' };
     openModal(`
-      <div class="card-title"><span>🩹 ${t('addInjury')}</span></div>
+      <div class="card-title"><span>🩹 ${id ? t('edit') : t('addInjury')}</span></div>
       <div class="form-grid">
         <div class="form-group full"><label>Ρόστερ</label>
-          <select id="fij-pl">${players.map(p => `<option value="${p.id}">#${p.number} ${esc(p.name)}</option>`).join('')}</select>
+          <select id="fij-pl">${players.map(p => `<option value="${p.id}" ${ij.playerId === p.id ? 'selected' : ''}>#${p.number} ${esc(p.name)}</option>`).join('')}</select>
         </div>
-        <div class="form-group full"><label>Είδος Τραυματισμού</label><input id="fij-type" placeholder="π.χ. Θλάση δικεφάλου"/></div>
-        <div class="form-group"><label>Ημερομηνία</label><input id="fij-date" type="date" value="${today}"/></div>
-        <div class="form-group"><label>Εκτίμηση Επιστροφής</label><input id="fij-ret" type="date"/></div>
-        <div class="form-group full"><label>Σημειώσεις</label><input id="fij-notes"/></div>
+        <div class="form-group full"><label>Είδος Τραυματισμού</label><input id="fij-type" value="${esc(ij.type)}" placeholder="π.χ. Θλάση δικεφάλου"/></div>
+        <div class="form-group"><label>Ημερομηνία</label><input id="fij-date" type="date" value="${esc(ij.date)}"/></div>
+        <div class="form-group"><label>Εκτίμηση Επιστροφής</label><input id="fij-ret" type="date" value="${esc(ij.returnDate || '')}"/></div>
+        <div class="form-group full"><label>Σημειώσεις</label><input id="fij-notes" value="${esc(ij.notes || '')}"/></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
         <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
-        <button class="btn btn-gold" onclick="window._ckSaveInjury()">${t('save')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveInjury('${id || ''}')">${t('save')}</button>
       </div>
     `);
   };
 
-  window._ckSaveInjury = function () {
+  window._ckSaveInjury = function (id) {
     const playerId = document.getElementById('fij-pl').value;
     const type = document.getElementById('fij-type').value.trim();
     if (!type) return;
-    state.injuries.push({
-      id: uid('inj'),
+    const obj = {
+      id: id || uid('inj'),
       teamId: state.activeTeamId,
       playerId,
       type,
       date: document.getElementById('fij-date').value,
       returnDate: document.getElementById('fij-ret').value,
       notes: document.getElementById('fij-notes').value.trim()
-    });
-    const pl = state.players.find(x => x.id === playerId);
-    if (pl) pl.status = 'injured';
+    };
+    if (id) {
+      const idx = state.injuries.findIndex(x => x.id === id);
+      if (idx > -1) state.injuries[idx] = obj;
+    } else {
+      state.injuries.push(obj);
+      const pl = state.players.find(x => x.id === playerId);
+      if (pl) pl.status = 'injured';
+    }
     saveState();
     closeModal();
     renderView();
   };
 
-  window._ckEvalForm = function () {
+  window._ckEvalForm = function (id) {
     const players = teamPlayers();
     const today = new Date().toISOString().slice(0, 10);
+    const ev = id ? state.evaluations.find(x => x.id === id) : { playerId: players[0] ? players[0].id : '', date: today, tech: 7, tact: 7, phys: 7, ment: 8, notes: '' };
     openModal(`
-      <div class="card-title"><span>⭐ ${t('addEval')}</span></div>
+      <div class="card-title"><span>⭐ ${id ? t('edit') : t('addEval')}</span></div>
       <div class="form-grid">
         <div class="form-group full"><label>Ρόστερ</label>
-          <select id="fev2-pl">${players.map(p => `<option value="${p.id}">#${p.number} ${esc(p.name)}</option>`).join('')}</select>
+          <select id="fev2-pl">${players.map(p => `<option value="${p.id}" ${ev.playerId === p.id ? 'selected' : ''}>#${p.number} ${esc(p.name)}</option>`).join('')}</select>
         </div>
-        <div class="form-group"><label>Τεχνική (1-10)</label><input id="fev2-tech" type="number" min="1" max="10" value="7"/></div>
-        <div class="form-group"><label>Τακτική (1-10)</label><input id="fev2-tact" type="number" min="1" max="10" value="7"/></div>
-        <div class="form-group"><label>Φυσική Κατάσταση (1-10)</label><input id="fev2-phys" type="number" min="1" max="10" value="7"/></div>
-        <div class="form-group"><label>Νοοτροπία (1-10)</label><input id="fev2-ment" type="number" min="1" max="10" value="8"/></div>
-        <div class="form-group full"><label>Παρατηρήσεις</label><input id="fev2-notes"/></div>
+        <div class="form-group"><label>Τεχνική (1-10)</label><input id="fev2-tech" type="number" min="1" max="10" value="${ev.tech}"/></div>
+        <div class="form-group"><label>Τακτική (1-10)</label><input id="fev2-tact" type="number" min="1" max="10" value="${ev.tact}"/></div>
+        <div class="form-group"><label>Φυσική Κατάσταση (1-10)</label><input id="fev2-phys" type="number" min="1" max="10" value="${ev.phys}"/></div>
+        <div class="form-group"><label>Νοοτροπία (1-10)</label><input id="fev2-ment" type="number" min="1" max="10" value="${ev.ment}"/></div>
+        <div class="form-group full"><label>Παρατηρήσεις</label><input id="fev2-notes" value="${esc(ev.notes || '')}"/></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
         <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
-        <button class="btn btn-gold" onclick="window._ckSaveEval('${today}')">${t('save')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveEval('${id || ''}', '${esc(ev.date)}')">${t('save')}</button>
       </div>
     `);
   };
 
-  window._ckSaveEval = function (today) {
-    state.evaluations.push({
-      id: uid('ev'),
+  window._ckSaveEval = function (id, dt) {
+    const obj = {
+      id: id || uid('ev'),
       teamId: state.activeTeamId,
       playerId: document.getElementById('fev2-pl').value,
-      date: today,
+      date: dt,
       tech: Number(document.getElementById('fev2-tech').value) || 7,
       tact: Number(document.getElementById('fev2-tact').value) || 7,
       phys: Number(document.getElementById('fev2-phys').value) || 7,
       ment: Number(document.getElementById('fev2-ment').value) || 7,
       notes: document.getElementById('fev2-notes').value.trim()
-    });
+    };
+    if (id) {
+      const idx = state.evaluations.findIndex(x => x.id === id);
+      if (idx > -1) state.evaluations[idx] = obj;
+    } else {
+      state.evaluations.push(obj);
+    }
     saveState();
     closeModal();
     renderView();
   };
 
-  window._ckEquipForm = function () {
+  window._ckEquipForm = function (id) {
+    const eq = id ? state.equipment.find(x => x.id === id) : { name: '', qty: 10, condition: 'Καλή', notes: '' };
     openModal(`
-      <div class="card-title"><span>🎒 ${t('addEquip')}</span></div>
+      <div class="card-title"><span>🎒 ${id ? t('edit') : t('addEquip')}</span></div>
       <div class="form-grid">
-        <div class="form-group"><label>Είδος</label><input id="feq-name"/></div>
-        <div class="form-group"><label>Ποσότητα</label><input id="feq-qty" type="number" value="10"/></div>
-        <div class="form-group"><label>Κατάσταση</label><input id="feq-cond" value="Καλή"/></div>
-        <div class="form-group"><label>Σημειώσεις</label><input id="feq-notes"/></div>
+        <div class="form-group"><label>Είδος</label><input id="feq-name" value="${esc(eq.name)}"/></div>
+        <div class="form-group"><label>Ποσότητα</label><input id="feq-qty" type="number" value="${eq.qty}"/></div>
+        <div class="form-group"><label>Κατάσταση</label><input id="feq-cond" value="${esc(eq.condition)}"/></div>
+        <div class="form-group"><label>Σημειώσεις</label><input id="feq-notes" value="${esc(eq.notes || '')}"/></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
         <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
-        <button class="btn btn-gold" onclick="window._ckSaveEquip()">${t('save')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveEquip('${id || ''}')">${t('save')}</button>
       </div>
     `);
   };
 
-  window._ckSaveEquip = function () {
+  window._ckSaveEquip = function (id) {
     const name = document.getElementById('feq-name').value.trim();
     if (!name) return;
-    state.equipment.push({
-      id: uid('eq'),
+    const obj = {
+      id: id || uid('eq'),
       teamId: state.activeTeamId,
       name,
       qty: Number(document.getElementById('feq-qty').value) || 1,
       condition: document.getElementById('feq-cond').value.trim(),
       notes: document.getElementById('feq-notes').value.trim()
-    });
+    };
+    if (id) {
+      const idx = state.equipment.findIndex(x => x.id === id);
+      if (idx > -1) state.equipment[idx] = obj;
+    } else {
+      state.equipment.push(obj);
+    }
     saveState();
     closeModal();
     renderView();
@@ -3565,51 +3705,89 @@
     renderView();
   };
 
-  /* Seasons & Teams Management (with Women's Football & Custom Team Name) */
-  window._ckSeasonForm = function () {
+  /* Dynamic Seasons Management (Add any year, Rename/Edit any season, Delete season) */
+  window._ckSeasonForm = function (id) {
+    const s = id ? state.seasons.find(x => x.id === id) : { name: '', notes: '' };
+    const curYear = new Date().getFullYear();
     openModal(`
-      <div class="card-title"><span>📅 ${t('newSeasonBtn')}</span></div>
+      <div class="card-title"><span>📅 ${id ? 'Επεξεργασία Σεζόν (Χρονιάς)' : t('newSeasonBtn')}</span></div>
       <div class="form-grid">
-        <div class="form-group full"><label>Όνομα Σεζόν</label><input id="fse-name" placeholder="π.χ. 2027 - 2028"/></div>
-        <div class="form-group full"><label>Σημειώσεις</label><input id="fse-notes"/></div>
+        <div class="form-group full">
+          <label>Χρονιά / Σεζόν (π.χ. ${curYear} - ${curYear + 1} ή ${curYear - 1} - ${curYear})</label>
+          <input id="fse-name" value="${esc(s.name)}" placeholder="Γράψε όποια χρονιά θέλεις π.χ. 2027 - 2028"/>
+        </div>
+        <div class="form-group full" style="flex-direction:row;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('fse-name').value='${curYear - 1} - ${curYear}'">${curYear - 1} - ${curYear}</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('fse-name').value='${curYear} - ${curYear + 1}'">${curYear} - ${curYear + 1}</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('fse-name').value='${curYear + 1} - ${curYear + 2}'">${curYear + 1} - ${curYear + 2}</button>
+        </div>
+        <div class="form-group full"><label>Σημειώσεις</label><input id="fse-notes" value="${esc(s.notes || '')}"/></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
         <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
-        <button class="btn btn-gold" onclick="window._ckSaveSeason()">${t('save')}</button>
+        <button class="btn btn-gold" onclick="window._ckSaveSeason('${id || ''}')">${t('save')}</button>
       </div>
     `);
   };
 
-  window._ckSaveSeason = function () {
+  window._ckSaveSeason = function (id) {
     const name = document.getElementById('fse-name').value.trim();
     if (!name) return;
-    const sId = uid('s');
-    const tId = uid('t');
-    state.seasons.unshift({ id: sId, name, notes: document.getElementById('fse-notes').value.trim() });
-    state.teams.push({ id: tId, seasonId: sId, name: 'Γυναικεία Ομάδα (' + name + ')', level: 'semipro', category: 'Γυναικεία Ομάδα' });
-    state.activeSeasonId = sId;
-    state.activeTeamId = tId;
+    const notes = document.getElementById('fse-notes').value.trim();
+    if (id) {
+      const s = state.seasons.find(x => x.id === id);
+      if (s) {
+        s.name = name;
+        s.notes = notes;
+      }
+    } else {
+      const sId = uid('s');
+      const tId = uid('t');
+      state.seasons.unshift({ id: sId, name, notes });
+      state.teams.push({ id: tId, seasonId: sId, name: 'Γυναικεία Ομάδα', level: 'semipro', category: 'Γυναικεία Ομάδα' });
+      state.activeSeasonId = sId;
+      state.activeTeamId = tId;
+    }
     saveState();
     populateContextSelectors();
     closeModal();
     renderView();
   };
 
+  window._ckDeleteSeason = function (id) {
+    if (state.seasons.length <= 1) return;
+    state.seasons = state.seasons.filter(s => s.id !== id);
+    state.teams = state.teams.filter(tm => tm.seasonId !== id);
+    if (state.activeSeasonId === id) {
+      state.activeSeasonId = state.seasons[0].id;
+    }
+    saveState();
+    populateContextSelectors();
+    renderView();
+  };
+
+  /* Team Management (Women's Football, Custom Name, Custom or Preset Category, Editable Season) */
   window._ckTeamForm = function (id) {
-    const tm = id ? state.teams.find(x => x.id === id) : { name: '', level: 'semipro', category: 'Γυναικεία Ομάδα' };
-    const presets = ['Γυναικεία Ομάδα', 'Νεανίδων / Κορασίδων', 'Ανδρική Ομάδα', 'Παιδικό / Εφηβικό', 'Ακαδημίες'];
+    const tm = id ? state.teams.find(x => x.id === id) : { name: '', level: 'semipro', category: 'Γυναικεία Ομάδα', seasonId: state.activeSeasonId };
+    const presets = ['Γυναικεία Ομάδα', 'Νεανίδων / Κορασίδων (U15-U19)', 'Ανδρική Ομάδα', 'Παιδικό / Εφηβικό (U13-U19)', 'Ακαδημίες (U6-U12)'];
     openModal(`
       <div class="card-title"><span>🛡️ ${id ? 'Επεξεργασία Ομάδας' : t('newTeamBtn')}</span></div>
       <div class="form-grid">
         <div class="form-group full">
           <label>Όνομα Ομάδας / Συλλόγου</label>
-          <input id="ftm-name" value="${esc(tm.name)}" placeholder="π.χ. Π.Α.Ο.Κ. Γυναικών ή Α.Ο. Αστέρας"/>
+          <input id="ftm-name" value="${esc(tm.name)}" placeholder="π.χ. Π.Α.Ο.Κ. Γυναικών ή Α.Σ. Αμαζόνες"/>
+        </div>
+        <div class="form-group full">
+          <label>Κατηγορία / Τμήμα (Επιλογή ή ελεύθερη πληκτρολόγηση)</label>
+          <input id="ftm-cat" list="cat-presets" value="${esc(tm.category)}" placeholder="Γυναικεία Ομάδα, Ανδρική, Παιδικό..."/>
+          <datalist id="cat-presets">
+            ${presets.map(c => `<option value="${c}">`).join('')}
+          </datalist>
         </div>
         <div class="form-group">
-          <label>Κατηγορία / Τμήμα</label>
-          <select id="ftm-cat">
-            ${presets.map(c => `<option value="${c}" ${tm.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-            ${!presets.includes(tm.category) && tm.category ? `<option value="${esc(tm.category)}" selected>${esc(tm.category)}</option>` : ''}
+          <label>Σεζόν (Χρονιά)</label>
+          <select id="ftm-season">
+            ${state.seasons.map(s => `<option value="${s.id}" ${(tm.seasonId || state.activeSeasonId) === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
           </select>
         </div>
         <div class="form-group">
@@ -3633,24 +3811,28 @@
   window._ckSaveTeam = function (id) {
     const name = document.getElementById('ftm-name').value.trim();
     if (!name) return;
-    const cat = document.getElementById('ftm-cat').value;
+    const cat = document.getElementById('ftm-cat').value.trim() || 'Γυναικεία Ομάδα';
     const lvl = document.getElementById('ftm-level').value;
+    const seasonId = document.getElementById('ftm-season').value || state.activeSeasonId;
     if (id) {
       const tm = state.teams.find(x => x.id === id);
       if (tm) {
         tm.name = name;
         tm.level = lvl;
         tm.category = cat;
+        tm.seasonId = seasonId;
       }
+      state.activeSeasonId = seasonId;
     } else {
       const tId = uid('t');
       state.teams.push({
         id: tId,
-        seasonId: state.activeSeasonId,
+        seasonId,
         name,
         level: lvl,
         category: cat
       });
+      state.activeSeasonId = seasonId;
       state.activeTeamId = tId;
     }
     saveState();
@@ -3687,7 +3869,32 @@
     renderView();
   };
 
-  /* Backup & Exports */
+  /* Backup, Exports & Reset Default Data */
+  window._ckResetDataConfirm = function () {
+    openModal(`
+      <div class="card-title"><span>🔄 ${t('resetDataBtn')}</span></div>
+      <p style="font-size:0.88rem;color:var(--text-secondary)">
+        ${state.lang === 'el'
+          ? 'Θέλεις να επαναφέρεις την εφαρμογή στα αρχικά δεδομένα (Γυναικεία Ομάδα, Ανδρική, Παιδικό/Νεανίδων);'
+          : 'Reset the app back to default teams (Women’s, Men’s, Youth)?'}
+      </p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-secondary" onclick="window._ckCloseModal()">${t('cancel')}</button>
+        <button class="btn btn-danger" onclick="window._ckDoResetData()">${t('resetDataBtn')}</button>
+      </div>
+    `);
+  };
+
+  window._ckDoResetData = function () {
+    localStorage.removeItem(STORAGE_KEY);
+    state = JSON.parse(JSON.stringify(defaultData));
+    saveState();
+    applyThemeAndLang();
+    initHomeTokens(true);
+    closeModal();
+    renderView();
+  };
+
   window._ckExportJson = function () {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
